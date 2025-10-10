@@ -1,3 +1,8 @@
+.glass-deal-btn {
+    position: relative;
+    padding: 1rem 2rem;
+    font-weight: normal !important;}
+
 .landing_background--about {
   width: 100%;
   min-height: 100vh;
@@ -61,6 +66,8 @@
   font-size: 2vw;
   text-shadow: 0 0 10px black;
   margin-bottom: 30px;
+  font-family: "Montserrat";
+
 }
 
 .landing_background--about .text-container .glass-deal-btn {

@@ -94,3 +94,30 @@ body{
     width: 200px;
   }
 }
+
+@media screen and (min-width:1920px) {
+  .link_nav{
+    font-size:2.5rem;
+  }
+  .wk-hero-left{
+    margin-left: 40px;
+    margin-top: 40px;
+  }
+  .wk-description{
+    font-size:3rem !important;
+  }
+  .section-description{
+    font-size:2.5rem;
+  }
+  .link-btn{
+    font-size:3rem;
+  }
+
+.heading-container p{
+  font-size:3rem;
+}
+.map-header p{
+  font-size:2.5rem !important;
+}
+
+}

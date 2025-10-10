@@ -166,7 +166,9 @@
 .button-unique:hover {
     background-color: #1abc9c;
 }
-
+.social_title{
+  font-size:2.2rem !important;
+}
 
 @media (max-width:400px){
   .gates-unique{
@@ -192,4 +194,35 @@
     object-fit: cover;
     height: 130%;
   }
+}
+
+@media screen and (min-width:1920px) {
+  .circle-light--active {
+    filter: brightness(1);
+    transform: translateY(0px) rotateY(0deg) !important;
+  }
+  .social_title{
+    font-size:2.5rem !important;
+  }
+  .cred{
+    font-size:2.5rem !important;
+  }
+  .link_nav{
+    font-size:2.5rem !important;
+  }
+  .hero-container img {
+    width: 100%;
+    max-width: 2900px;
+  }
+  .landing_background--about .text-container .title {
+    font-size: 9rem;
+    line-height: 1;
+    text-shadow: 0 0 30px black;
+  }
+  .landing_background--about .text-container .subtitle {
+    font-size: 1.5vw;
+    font-family: "Montserrat";
+    text-shadow: 0 0 10px black;
+    margin-bottom: 30px;
+}
 }
