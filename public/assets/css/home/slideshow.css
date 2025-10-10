@@ -361,3 +361,91 @@ opacity:.9 !important;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
 }
+
+@media screen and (min-width:1920px) {
+
+    .difference-slide__subtitle{
+      font-size:2.4rem;
+    }
+
+    .client-track img{
+      width:120px;
+      height:100px;
+    }
+
+    .section_text{
+      font-size:8.5rem;
+    }
+
+    .why_us_text{
+      font-size:3rem;
+    }
+    .window-cleaning-right{
+      transform: translateX(150px);
+    }
+    .window-cleaning-left{
+      font-size:2.5rem;
+    }
+    .cleaning-item p{
+      font-size:2.5rem;
+    }
+    .quote-text p {
+    font-size: 3rem;
+  }
+  .pulse-button{
+    transform: translateX(200px) !important;
+position: relative;
+width: 280px;
+height: 280px;
+  }
+
+  .review-content{
+    font-size:2.5rem !important;
+  }
+  .google-review-btn{
+    font-size:3rem !important;
+  }
+  .review-section h2{
+    font-size:7rem !important;
+  }
+  .review-section h2 strong {
+    color: #4285F4;
+    font-size: 13rem !important;
+  }
+  .slide-text a.btn {
+    font-size:22px;
+  }
+  .link_nav{
+    font-size: 2.5rem !important;
+  }
+  .slide-text h2 {
+    text-align: center;
+    font-family: "Teko";
+    font-size: 7rem;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+  #beforelabel{
+    font-size:3rem !important;
+  }
+  .circle-button{
+    font-size: 2rem !important;
+  }
+  .cleaning-title{
+    font-size:5rem !important;
+  }
+  .cleaning-subtitle{
+    font-size:2.5rem !important;
+  }
+  .cleaning-item p{
+    font-size:2rem !important;
+  }
+  .trusted-subtitle {
+    font-size:3rem;
+  }
+.knight-contact-title {
+    font-family: 'Teko', sans-serif;
+    font-size: 7rem;
+  }
+
+}
