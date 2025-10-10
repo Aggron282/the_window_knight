@@ -411,7 +411,7 @@
     transition: top 0.4s ease;
 }
 .text-container{
-  margin-top: 40%;
+  margin-top: 20%;
 }
 .phone-text, .email-text{
   font-size:35px;
@@ -441,6 +441,7 @@
     top: 500px;
     transform: none !important;
     width: 800%;
+    margin-top:20%;
     max-width: 1200px;
     transform: translateY(100px);
     animation-delay: 0.5s;
@@ -451,7 +452,7 @@
 .landing-grid {
   grid-template-columns: 60% 1fr;
   align-items: flex-start;
-  padding-top: 20%;
+  padding-top: 0%;
 }
 .nav_links {
   transform: translateX(150px) !important;
@@ -459,7 +460,7 @@
       justify-content: flex-start !important
 }
 .glass-deal-btn{
-      width: 150% ;
+      width: 90% ;
       font-size:4rem;
 }
 }
@@ -502,7 +503,7 @@
           }
 
     .nav_links {
-      font-size: 1.1rem !important; /* Replace invalid 222 */
+      font-size: 2rem !important; /* Replace invalid 222 */
       transform: none !important;
       padding-left: 0 !important;
       flex-wrap: wrap;
@@ -648,44 +649,4 @@
       height:200%;
       width:110%;
     }
-}
-
-
-@media (max-width:768px) and (orientation:portrait){
-
-  .slideshow-landing .slide .active{
-    margin-top:-15%;
-  }
-
-  .landing-grid .text-container{
-    margin-top:-15%;
-  }
-  .glass-deal-btn{
-    font-size:3rem;
-    width:90%;
-    margin-top:7.5%;
-  }
-  .difference-slide__image-frame{
-    margin-top:30%;
-    width:500px;
-    height:400px;
-  }
-  .difference-slide__text{
-    margin-top:10%;
-  }
-  .knight-guarantee__overlay{
-    height:90vh;
-  }
-
-  .knight-guarantee__text{
-    width:70%;
-    transform: translateX(180px) translateY(130px);
-  }
-  .slide-guarantee-bullets li{
-    font-size:2.2rem;
-  }
-  .slide-guarantee-bullets li::before{
-    left:-2.5rem;
-  }
-
 }
