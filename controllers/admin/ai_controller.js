@@ -1,12 +1,33 @@
-const OpenAI = require("openai");
-const openai = new OpenAI({ apiKey: process.env.OPENAI_KEY });
-var Prospect = require("./../../models/prospects.js");
+const dotenv = require("dotenv");
+dotenv.config();
 
+const OpenAI = require("openai");
+const nodemailer = require("nodemailer");
+const Prospect = require("../../models/prospects.js");
 const EmailTemplate = require("../../models/email_template.js");
 
+// ✅ Safe initialization
+let openai = null;
+if (process.env.OPENAI_KEY && process.env.OPENAI_KEY.trim() !== "") {
+  try {
+    openai = new OpenAI({ apiKey: process.env.OPENAI_KEY });
+  } catch (err) {
+    console.warn("⚠️ OpenAI client failed to initialize:", err.message);
+  }
+} else {
+  console.warn("⚠️ OPENAI_KEY missing — AI features disabled.");
+}
 
-var AIGenerateBlog = async (req, res) => {
+// ✅ Blog generator (works with or without AI)
+const AIGenerateBlog = async (req, res) => {
   const { prompt, existing } = req.body;
+
+  if (!openai) {
+    return res.json({
+      success: false,
+      message: "AI unavailable — please configure OPENAI_KEY.",
+    });
+  }
 
   const systemPrompt = `
 You're an expert copywriter for a window cleaning company. Given a title, subtitle, and prompt, generate blog HTML using clean semantic tags like <h1>, <p>, <ul>, <li>, <blockquote>, <img>, etc. DO NOT include <style> or CSS. Styling will be handled globally by blog.css.
@@ -16,7 +37,7 @@ Title: ...
 Subtitle: ...
 HTML:
 <article>...</article>
-  `.trim();
+`.trim();
 
   try {
     const chatResponse = await openai.chat.completions.create({
@@ -33,13 +54,16 @@ HTML:
     const content = chatResponse.choices[0].message.content;
 
     const title = content.match(/Title:\s*(.+)/i)?.[1]?.trim() || existing.title;
-    const subtitle = content.match(/Subtitle:\s*(.+)/i)?.[1]?.trim() || existing.subtitle;
-    const html = content.match(/HTML:\s*([\s\S]+)/i)?.[1]?.trim() || existing.body;
+    const subtitle =
+      content.match(/Subtitle:\s*(.+)/i)?.[1]?.trim() || existing.subtitle;
+    const html =
+      content.match(/HTML:\s*([\s\S]+)/i)?.[1]?.trim() || existing.body;
+
     return res.json({
       success: true,
       title,
       subtitle,
-      body: content,
+      body: html,
     });
   } catch (err) {
     console.error("AI Blog Generation Error:", err);
@@ -47,51 +71,19 @@ HTML:
   }
 };
 
-
-const nodemailer = require("nodemailer");
+// ✅ Email generator with fallback
 const AIGenerateAndSendEmails = async (req, res) => {
   const { templateId, prospectIds } = req.body;
-  var template = await EmailTemplate.find({_id:templateId});
-  var {title,subject,body} = template[0];
-  console.log(title,subject,body)
+
+  const template = await EmailTemplate.find({ _id: templateId });
+  const { title, subject, body } = template[0];
+  console.log(title, subject, body);
+
   if (!Array.isArray(prospectIds) || prospectIds.length === 0) {
-    return res.status(400).json({ success: false, message: "No prospect IDs provided." });
+    return res
+      .status(400)
+      .json({ success: false, message: "No prospect IDs provided." });
   }
-
-
-  const systemPrompt = `
-  You're a professional email copywriter writing personalized outreach for a window cleaning business.
-
-  Vital Info:
-  - Company Name: The Window Knight
-  - Sender: Marco Khodr MacEwen
-  - Contact: 480-822-0511 | marco@thewindowknight.com
-  - Service: Window Cleaning
-  - Audience: Small business owners, storefronts, and office managers
-
-  Write a short, conversational, and professional HTML email (150–200 words max). The email should feel personal, helpful, and not overly “salesy.” Use clean and readable HTML tags — no inline styles, no CSS, no placeholder values.
-
-  Important:
-  - Use only <p>, <strong>, <br>, <a>, etc. for formatting
-  - Never include subject line text inside the body
-  - Include the sender's real name and contact info at the end
-  - End with a friendly, polite call to action
-  - Use paragraph breaks for spacing — not line breaks, hyphens, or <div>
-  - Keep paragraphs short (2–4 lines max)
-  - Text should not feel crowded or overly formal
-  - Do NOT use placeholder names like [Business Name]
-  - Avoid weird punctuation or over-styled wording
-  - Format the email using full <p> paragraphs, not separate lines for each sentence.
-  - Do NOT separate each sentence with a new paragraph.
-  - Use natural paragraph structure (2–4 sentences per paragraph).
-  - The final email should read like it was written by a real person, not an AI (avoid this —) smooth, friendly, and human.
-
-  The output should be natural, clean, and eye-friendly for mobile and desktop reading. It should be easy to copy into a mailer tool or automation system.
-
-  Only output valid HTML. No markdown, no extra notes. This is a real email going to real clients.
-  `.trim();
-
-  console.log(body);
 
   const transporter = nodemailer.createTransport({
     service: "gmail",
@@ -102,32 +94,43 @@ const AIGenerateAndSendEmails = async (req, res) => {
   });
 
   let results = [];
-
-  // ✅ Only get selected prospects by ID
   const prospects = await Prospect.find({ _id: { $in: prospectIds } });
+
   for (const prospect of prospects) {
     try {
-      const chatResponse = await openai.chat.completions.create({
-        model: "gpt-4.1",
-        messages: [
-          { role: "system", content: systemPrompt },
-          {
-            role: "user",
-            content: `Prospect: ${prospect.name}\nBusiness Type: ${prospect.businessType || "Unknown"}\nPrompt: ${body}`,
-          },
-        ],
-      });
+      let htmlEmail = `<p>Hi ${prospect.name || "there"},</p>
+      <p>This is Marco from The Window Knight. Just wanted to follow up and see if your business could use some professional window cleaning. We work with many local storefronts and would be happy to stop by for a quote.</p>
+      <p>Best,<br>Marco Khodr MacEwen<br>480-822-0511<br>marco@thewindowknight.com</p>`;
 
-      const htmlEmail = chatResponse.choices[0].message.content;
+      if (openai) {
+        const chatResponse = await openai.chat.completions.create({
+          model: "gpt-4.1",
+          messages: [
+            {
+              role: "system",
+              content: `You're a professional email copywriter for a window cleaning business.`,
+            },
+            {
+              role: "user",
+              content: `Prospect: ${prospect.name}\nBusiness Type: ${
+                prospect.businessType || "Unknown"
+              }\nPrompt: ${body}`,
+            },
+          ],
+        });
+        htmlEmail = chatResponse.choices[0].message.content;
+      } else {
+        console.warn(
+          `⚠️ No AI available. Using default template for ${prospect.email}`
+        );
+      }
 
-      const mailOptions = {
+      await transporter.sendMail({
         from: `"The Window Knight" <${process.env.SMTP_EMAIL}>`,
         to: prospect.email,
         subject: subject || "A Quick Hello from The Window Knight",
         html: htmlEmail,
-      };
-      console.log(htmlEmail)
-      await transporter.sendMail(mailOptions);
+      });
 
       results.push({
         id: prospect._id,
@@ -150,5 +153,7 @@ const AIGenerateAndSendEmails = async (req, res) => {
   return res.json({ success: true, results });
 };
 
-module.exports.AIGenerateAndSendEmails = AIGenerateAndSendEmails;
-module.exports.AIGenerateBlog = AIGenerateBlog;
+module.exports = {
+  AIGenerateBlog,
+  AIGenerateAndSendEmails,
+};
