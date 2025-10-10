@@ -51,5 +51,12 @@
   <link rel="stylesheet" href="./assets/css/footer.css">
   <link rel="stylesheet" href="./assets/css/util/positions.css" />
   <link rel="stylesheet" href="./assets/css/showcase.css">
-
+  <style>
+    @media screen and (min-width:1920px) {
+      body { max-width: 1920px; margin: auto;
+    }
+    @media screen and (min-width:480px) and (max-width:600px) and (orientation:landscape) {
+      body { transform: scale(0.95); } /* Prevent stretch */
+    }
+  </style>
 </head>
