@@ -238,7 +238,7 @@ max-width: 400px;
         object-position: top;
     }
     .wk-hero-wrapper{
-      padding:0;
+      padding:0 !important;
       height: auto !important;
     }
     .mission_text {

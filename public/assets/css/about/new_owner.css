@@ -122,21 +122,21 @@
   }
 
   .picture-container{
-    grid-template-rows:repeat(1,minmax(100px,1fr));
+    grid-template-rows:repeat(1,minmax(100px,1fr)) !important;
   }
 
   .picture--big {
-  height:40%;
+  height:40% !important;
   }
   .picture--normal{
-    width:80%;
-    transform: translateY(260px);
-    height:30%;
+    width:80% !important;
+    transform: translateY(260px) !important;
+    height:30% !important;
   }
   .gallery-section{
     height:50% !important;
   }
   .q-btn{
-    transform: translateY(-5px) translateX(20px) !important; 
+    transform: translateY(-5px) translateX(20px) !important;
   }
 }
