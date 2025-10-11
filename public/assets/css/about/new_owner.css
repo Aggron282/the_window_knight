@@ -114,3 +114,24 @@
   grid-column: 1 / span 5;
 }
 }
+
+@media (max-width: 1024px) {
+
+  .learn_about_me_section{
+    height:auto !important;
+  }
+
+  .picture-container{
+    grid-template-rows:repeat(1,minmax(100px,1fr));
+  }
+
+  .picture--big {
+  height:40%;
+  }
+  .picture--normal{
+    width:80%;
+    transform: translateY(260px);
+    height:30%;
+  }
+
+}

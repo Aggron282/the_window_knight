@@ -468,7 +468,8 @@ height: 280px;
     height:auto !important;
   }
   .landing-grid .text-container{
-    margin-top:-15%;
+    margin-top:15%;
+    margin-left:5%;
   }
 
   .glass-deal-btn{

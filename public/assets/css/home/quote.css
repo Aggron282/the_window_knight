@@ -289,8 +289,8 @@ filter:brightness(1000);
   }
 
   .google-review-btn img {
-    width: 18px;
-    height: 18px;
+    width: 28px;
+    height: 28px;
   }
 
   .pulse-button {
@@ -311,6 +311,12 @@ filter:brightness(1000);
     transition: background 0.3s ease;
   }
 
+  .grid{
+    height:800px;
+  }
+  .circle-button{
+    font-size:1.6rem;
+  }
 }
 
 @media (max-width:400px){
