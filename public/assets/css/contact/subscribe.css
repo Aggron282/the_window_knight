@@ -1,7 +1,7 @@
 .contact-section {
   text-align: center;
   width:100%;
-  background:linear-gradient(140deg , rgba(75, 25, 64,.8),rgba(75, 25, 64,.7),rgba(75, 25, 64,.5),rgba(75, 25, 64,0),rgba(66,57,101,0)),url("./../../images/miss2.png") no-repeat center center;
+  background:linear-gradient(140deg ,  rgba(0, 20, 30, .5), rgba(0, 35, 50, .5), rgba(0, 50, 70, .1)),url("./../../images/knight_review_3.png") no-repeat center center;
   background-size: cover;
   color:white;
   padding:50px;
