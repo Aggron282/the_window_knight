@@ -241,6 +241,9 @@ max-width: 400px;
       padding:0;
       height: auto !important;
     }
+    .mission_text {
+      font-size: 30px !important;
+    }
 }
 
 
