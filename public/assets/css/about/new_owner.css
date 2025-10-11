@@ -133,5 +133,10 @@
     transform: translateY(260px);
     height:30%;
   }
-
+  .gallery-section{
+    height:50% !important;
+  }
+  .q-btn{
+    transform: translateY(-5px) translateX(20px) !important; 
+  }
 }
