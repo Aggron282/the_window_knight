@@ -126,12 +126,16 @@
   }
 
   .picture--big {
-  height:40% !important;
+  height:90% !important;
+  }
+  .picture--big img {
+    object-fit: cover;
+    object-position: right;
   }
   .picture--normal{
-    width:80% !important;
-    transform: translateY(260px) !important;
-    height:30% !important;
+    width:190% !important;
+    transform: translateY(560px) !important;
+    height:25% !important;
   }
   .gallery-section{
     height:50% !important;
