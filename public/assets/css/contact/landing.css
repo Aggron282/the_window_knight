@@ -190,7 +190,7 @@
   .landing_background--about .text-container
 {
     width: 75% !important;
-    top: 35.5% !important;
+    top:0% !important;
 }
 
 .text-container .glass-deal-btn {
@@ -248,7 +248,7 @@
   }
   .landing_background--about .text-container {
       width: 65% !important;
-      top: 30% !important;
+      top: 0% !important;
       margin-top: 30px;
   }
   .landing_background--about .text-container .glass-deal-btn {
