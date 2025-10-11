@@ -63,7 +63,7 @@
 }
 
 /* Tablet Specific */
-@media (max-width: 1024px) {
+@media screen and (min-width: 768px) and (max-width: 1080px) {
   .grid_why_us {
     gap: 2rem;
   }

@@ -248,7 +248,7 @@ filter:brightness(1000);
   transform: scale(1.05);
 }
 
-@media (max-width: 1024px) {
+@media screen and (min-width: 768px) and (max-width: 1080px) {
   .review-section {
     padding: 4rem 2rem;
   }

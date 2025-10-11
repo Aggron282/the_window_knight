@@ -450,9 +450,7 @@ height: 280px;
 
 }
 
-@media only screen
-  and (orientation:portrait)
-  and (max-width: 1024px) {
+@media screen and (min-width: 768px) and (max-width: 1080px) {
 
   .slideshow-landing .slide .active{
     margin-top:-15%;

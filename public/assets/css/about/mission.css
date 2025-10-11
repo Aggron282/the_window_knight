@@ -54,6 +54,12 @@
 
 }
 
+@media screen and (min-width: 768px) and (max-width: 1080px) {
+  .mission_text{
+    font-size: 30px !important;
+  }
+}
+
 @media screen and (orientation: landscape) and (max-height: 500px) {
   .mission_text--description{
     font-size:20px !important;
