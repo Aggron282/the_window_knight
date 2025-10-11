@@ -187,21 +187,23 @@
 
   .knight-text{
     margin-top: 10%;
-width: 150%;
-max-width: 400px;
+    width: 150%;
+    max-width: 400px;
   }
 
   .wk-hero-wrapper{
     padding-bottom:20% !important;
-    height:auto !important;
+    min-height:auto !important;
   }
   .mission_text{
     font-size:30px !important;
   }
+
 }
 .wk-input-field{
   font-size:2rem;
 }
+
 
 
 @media (max-width:400px){
@@ -237,13 +239,7 @@ max-width: 400px;
         width: 190%;
         object-position: top;
     }
-    .wk-hero-wrapper{
-      padding:0 !important;
-      height: auto !important;
-    }
-    .mission_text {
-      font-size: 30px !important;
-    }
+
 }
 
 
