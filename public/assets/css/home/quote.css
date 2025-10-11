@@ -254,11 +254,11 @@ filter:brightness(1000);
   }
 
   .review-section h2 {
-    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-size: 6rem;
   }
 
   .review-section h2 strong {
-    font-size: 6rem;
+    font-size: 8rem;
   }
 
   .review-grid {
@@ -268,22 +268,23 @@ filter:brightness(1000);
 
   .review-card {
     padding: 1.5rem;
+
   }
 
   .review-content {
-    font-size: 1.4rem;
+    font-size: 2rem;
   }
 
   .review-author {
-    font-size: 1.2rem;
+    font-size: 2.5rem;
   }
 
   .review-stars {
-    font-size: 1.5rem;
+    font-size: 3rem;
   }
 
   .google-review-btn {
-    font-size: 1.2rem;
+    font-size: 3rem;
     padding: 0.5rem 1rem;
   }
 
@@ -302,10 +303,10 @@ filter:brightness(1000);
     border: 5px solid #00e6f6;
     align-items: center;
     justify-content: center;
-    margin-left: -20%;
+    margin-left: -50%;
     text-decoration: none;
     overflow: visible;
-    margin-top: 80%;
+    margin-top: 60%;
     cursor: pointer;
     transition: background 0.3s ease;
   }

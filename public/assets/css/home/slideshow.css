@@ -451,42 +451,87 @@ height: 280px;
 }
 
 @media only screen
-  and (min-width: 800px)
-  and (max-width: 880px) {
+  and (orientation:portrait)
+  and (max-width: 1024px) {
 
   .slideshow-landing .slide .active{
     margin-top:-15%;
   }
-
+  .landing-grid{
+    grid-template-columns: 80% 1fr !important;
+  }
+  .knight_container{
+    margin-top: 0% !important;
+    transform: translateX(-200px) !important;
+  }
+  .showcase_container{
+    height:auto !important;
+  }
   .landing-grid .text-container{
     margin-top:-15%;
   }
+
   .glass-deal-btn{
     font-size:3rem;
     width:90%;
     margin-top:7.5%;
   }
   .difference-slide__image-frame{
-    margin-top:30%;
+    margin-top:5%;
     width:500px;
-    height:400px;
+    height:300px;
+  }
+  .difference-slide__image-frame img {
+    height:350px;
+    width:400px;
   }
   .difference-slide__text{
     margin-top:10%;
   }
   .knight-guarantee__overlay{
-    height:90vh;
+    height:auto !important;
   }
 
   .knight-guarantee__text{
     width:70%;
-    transform: translateX(180px) translateY(130px);
+    transform: translateX(160px) translateY(30px) !important;
   }
   .slide-guarantee-bullets li{
     font-size:2.2rem;
   }
   .slide-guarantee-bullets li::before{
     left:-2.5rem;
+  }
+  .quote-section{
+    min-height:auto !important;
+  }
+
+  .pulse-button{
+    margin-left:-50%;
+    margin-top:60%;
+  }
+  .review-stars{
+    font-size:3rem;
+  }
+  .review-content{
+    font-size:2rem;
+  }
+  .review-author{
+    font-size:1.5rem;
+  }
+  .slideshow-section{
+    height:auto !important;
+    background-size: cover;
+    padding:2rem !important;
+  }
+  .slide-content{
+    height:100%;
+    width:100%;
+  }
+
+  .slide-text{
+    bottom:3rem !important;
+    left:4rem !important;
   }
 
 }
