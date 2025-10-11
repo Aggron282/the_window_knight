@@ -145,4 +145,7 @@
   height:100%;
   left:-105%;
 }
+.q-btn{
+  transform: translateY(-15px) translateX(20px) !important;
+}
 }
