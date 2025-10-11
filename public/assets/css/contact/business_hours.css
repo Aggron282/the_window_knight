@@ -118,3 +118,31 @@
   }
 
 }
+
+@media screen and (min-width: 768px) and (max-width: 1080px) {
+
+.rain_check_container{
+  margin-top:0% !important;
+  padding-bottom: 0%;
+}
+.rain-grid{
+  height:80%;
+  width:100%;
+}
+.rain-grid .text-container{
+  margin-left:20%;
+  top:15%;
+  left:5%;
+}
+.rain-grid .text-container .subtitle{
+  font-size:30px;
+}
+.rain-grid .text-container .title{
+  font-size:70px;
+}
+#wave--hero{
+  width:200%;
+  height:100%;
+  left:-105%;
+}
+}

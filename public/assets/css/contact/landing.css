@@ -154,7 +154,7 @@
 
 
 /* Tablet Optimization */
-@media (max-width: 1024px) {
+@media screen and (min-width: 768px) and (max-width: 1080px) {
 
   .hero-container {
     width: 60%;
@@ -173,7 +173,7 @@
   }
 
 .landing_background--about   .text-container .subtitle {
-    font-size: 5vw;
+    font-size: 3vw;
   }
 
 .landing_background--about  .text-container .glass-deal-btn {
@@ -218,7 +218,8 @@
 }
 
 .landing_background--about {
-    height: 140vh;
+    height: 80vh !important;
+    min-height: auto !important
 }
 
 .rain-grid {
@@ -243,11 +244,12 @@
 
     .landing_background--about .text-container .title
   {
-      font-size: 14vw;
+      font-size: 7vw;
   }
   .landing_background--about .text-container {
       width: 65% !important;
       top: 30% !important;
+      margin-top: 30px;
   }
   .landing_background--about .text-container .glass-deal-btn {
           font-size: 4vw;
@@ -289,11 +291,14 @@
   }
   .hero-container {
     position: absolute;
-    bottom: 9% !important;
-    right: -120% !important;
+    bottom: -22% !important;
+    right: -55% !important;
     width: 200%;
     z-index: 99;
     animation: 2s ease-in hero 1;
+  }
+  .showcase_container{
+    height:auto !important;
   }
 }
 
