@@ -56,10 +56,10 @@
 
 @media screen and (min-width: 768px) and (max-width: 1080px) {
   .mission_text--description{
-    font-size: 30px !important;
+    font-size: 3rem !important;
   }
   .mission_text--title{
-    font-size:50px !important;
+    font-size:7rem !important;
   }
 }
 
