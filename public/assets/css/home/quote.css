@@ -384,3 +384,84 @@ filter:brightness(1000);
 
 
 }
+
+@media (max-width:450px){
+
+  .quote-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 900px;
+    gap: 2rem;
+  }
+
+  .quote-text p {
+    font-size: 2rem;
+    color: #cfdfe9;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+  }
+
+  .quote-text h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    font-family: 'Teko', sans-serif;
+  }
+
+  .review-section h2{
+    font-size: 6rem;
+    line-height: .9;
+    padding-top: 30px;
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+    /* max-width: 1200px; */
+    margin: 0 auto 3rem auto;
+  }
+  .slide-text{
+    left:0px !important;
+    margin-left: 0px;
+    background: none !important;
+  }
+  .slide-text p, .slide-text h2{
+    color:white !important;
+    background:black;
+    padding:5px;
+    border-radius: 10px;
+  }
+  .label--work::before {
+    font-size: 90px !important;
+  }
+  .swiper{
+    padding: 0px !important;
+  }
+  .slide-text p{
+    font-size:2rem !important;
+  }
+  .slideshow-section{
+    height:100vh !important;
+  }
+  .slide-img{
+    height:80% !important;
+  }
+  .trusted-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  }
+  .knight-contact-title {
+        font-size: 5.6rem !important;
+    }
+    form textarea {
+        font-size: 2rem !important;
+    }
+    form input {
+        font-size: 2rem !important;
+    }
+    form button {
+        font-size: 2rem !important;
+    }
+}

@@ -102,3 +102,31 @@ background-image: linear-gradient(rgba(75, 25, 64, 1), rgba(75, 25, 64, .5)), ur
       font-size:20px;
   }
 }
+
+@media (max-width:450px){
+
+    .values-section {
+      position: relative;
+      padding: 8% 5%;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 4rem;
+      /* background: url(/assets/images/wet_new.png) no-repeat center center fixed; */
+      background-size: cover;
+      overflow: hidden;
+      color: white;
+      background-image: linear-gradient(rgba(75, 25, 64, 1), rgba(75, 25, 64, .5)), url(./../../images/wet_new.png);
+    }
+    .values-left h2 {
+      font-family: 'Teko', sans-serif;
+      font-size: clamp(2.5rem, 12vw, 8rem);
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .values-left p {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+}

@@ -132,3 +132,17 @@
     grid-template-columns: 50% 50%;
   }
 }
+
+@media (max-width:450px){
+  .window-cleaning-video {
+    width: 100%;
+    height: auto;
+    margin-left: 0px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+    max-width: 600px;
+    max-height: 600px;
+     height: auto !important;
+    display: block;
+  }
+}
