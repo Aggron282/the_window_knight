@@ -147,3 +147,16 @@ position: relative;
 .cta-button:hover {
   background-color: #2a8cd9;
 }
+
+
+@media only screen
+  and (min-width: 768px)
+  and (max-width: 1366px)
+  and (orientation: landscape) {
+    .knight-cta {
+      margin-left:0% !important;
+    }
+    .gallery-item{
+      height:250px !important;
+    }
+  }

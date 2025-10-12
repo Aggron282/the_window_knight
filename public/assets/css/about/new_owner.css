@@ -175,3 +175,18 @@
   }
 
 }
+@media only screen
+  and (min-width: 768px)
+  and (max-width: 1366px)
+  and (orientation: landscape) {
+    .picture--normal img {
+      width:130%;
+      height:70%;
+    }
+    .picture--normal{
+      background: none;
+    }
+    .picture--big img {
+      height:70%;
+    }
+  }

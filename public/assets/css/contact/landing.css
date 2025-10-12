@@ -412,3 +412,15 @@
       transform: translateX(-200px) translateY(80px) !important;
   }
 }
+
+@media only screen
+  and (min-width: 768px)
+  and (max-width: 1366px)
+  and (orientation: landscape) {
+    .hero-container{
+      right:0% !important;
+    }
+    .mission_text--description{
+      font-size: 30px !important;
+    }
+}
