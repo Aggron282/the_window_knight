@@ -479,8 +479,13 @@ filter:brightness(1000);
     .pulse-button{
       margin-top: 10% !important;
     }
+
     .collage .grid {
         height:80% !important;
+    }
+
+    .knight-guarantee__text{
+      transform: translateX(50px) translateY(30px);
     }
 
 }

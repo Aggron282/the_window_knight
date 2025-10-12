@@ -274,10 +274,20 @@
 }
 
 
-
+.menu-toggle{
+  position: relative;
+  z-index: 9999999999999999999;
+}
 /* Hide mobile menu and sidebar on desktop */
 .n-mobile {
   display: none;
+}
+.nav-links li a{
+  font-size: 2rem !important;
+  font-family: "Montserrat";
+}
+.nav_links{
+  padding-bottom: 30px;
 }
 
 @media (max-width: 400px) {

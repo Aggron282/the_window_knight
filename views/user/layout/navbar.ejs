@@ -40,3 +40,25 @@
 
 
 </div>
+
+<script>
+  (function () {
+    var menuToggle = document.getElementById('menuToggle');
+    var navLinks   = document.getElementById('navLinks');
+    if (!menuToggle || !navLinks) return;
+
+    // open/close on hamburger click
+    menuToggle.addEventListener('click', function () {
+      menuToggle.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+
+    // optional: close when a link is clicked
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menuToggle.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+  })();
+</script>
