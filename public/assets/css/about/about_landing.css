@@ -258,3 +258,24 @@
       padding-top:100px;
     }
 }
+
+@media (max-width:450px){
+    .wk-hero-section{
+      padding:5px !important;
+    }
+    .mission_text--title{
+      line-height:.9;
+    }
+    .mission_text--description{
+      font-size:2rem !important;
+    }
+    .what-we-do--title{
+      line-height:.9;
+    }
+    .what-we-do{
+      height:auto !important;
+    }
+    .section-description{
+      font-size:2rem !important;
+    }
+}
