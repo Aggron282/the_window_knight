@@ -149,3 +149,32 @@
   transform: translateY(-15px) translateX(20px) !important;
 }
 }
+
+@media (max-width:450px){
+  #wave--hero {
+    width: 260%;
+    height: 100%;
+    position: absolute;
+    left: -135%;
+    transform: rotate(90deg);
+    top: 0%;
+    z-index: 999;
+  }
+  .rain-grid{
+    grid-template-columns: 1fr !important;
+  }
+  .cred{
+    font-size:2rem !important ;
+  }
+  .hours-unique .grid-container-hours {
+    grid-template-columns: repeat(2, 1fr) !important;
+    display: grid;
+    margin-top: 5% !important;
+  }
+  .contact-section{
+    padding:10px !important;
+  }
+  .gates-unique{
+    height:700px;
+  }
+}

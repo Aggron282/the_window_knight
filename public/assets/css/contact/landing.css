@@ -381,3 +381,34 @@
 
 
 }
+
+@media (max-width:450px){
+
+    .text-container .title {
+      font-size: 8vw;
+    }
+
+    .text-container .subtitle {
+      font-size: 4vw;
+    }
+
+    .landing_background--about .text-container .glass-deal-btn {
+      font-size: 7vw;
+    }
+    .contact-item{
+      margin-left: 1% !important  ;
+      float:left !important;
+      text-align: left;
+      margin-top: 5%;
+      font-size: 2.5rem !important;
+    }
+    .text-container{
+      left:1% !important;
+    }
+    .hero-container img {
+      width: 200% !important;
+      max-width: auto !important;
+      object-fit: contain;
+      transform: translateX(-200px) translateY(80px) !important;
+  }
+}
