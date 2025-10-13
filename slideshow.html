@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+  </head>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #f6f2e9;
+      --olive: #374c3c;
+      --terracotta: #c97b56;
+      --font-header: 'Georgia', serif;
+      --font-body: 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #fafafa;
+      color: #2b2b2b;
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .pj-showcase {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-left: 5%;
+      overflow: hidden;
+      background:#e9f5ec;
+      background: linear-gradient(
+        180deg,
+        rgba(233, 245, 236, 0.98) 0%,
+        rgba(233, 245, 236, 0.98) 45%,
+        rgba(233, 245, 236, 0.98) 100%
+      ),
+      url("floral2.png");
+
+      background-position: center;
+    }
+
+    /* ====== Background Right Curve ====== */
+    .pj-tea-bg {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 30%;
+      height: 100%;
+    }
+
+    .pj-tea-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.2) brightness(1.05);
+    }
+
+    #teaCondensation {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    /* ====== Text & CTA ====== */
+    .pj-tea-content {
+      position: relative;
+      z-index: 5;
+      max-width: 550px;
+      padding: 5%;
+      text-align: left;
+      transform: translateY(-70px);
+      padding-top: 1%;
+    }
+
+    .pj-tea-content h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .pj-tea-content p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .pj-tea-content button {
+      background: #2b2b2b;
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1.2rem;
+
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .pj-tea-content button:hover {
+      transform: scale(1.05);
+      background: #1f1f1f;
+    }
+
+    /* ====== Product Image ====== */
+    .tea-lineup {
+      position: absolute;
+      bottom: -40%;
+      right: 0%;
+      width: 55%;
+      transform: rotate(-2deg);
+      transition: transform 0.5s ease;
+    }
+
+    .tea-lineup:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .wave-left {
+      position: absolute;
+      top: 0;
+      left: -70%;
+      height: 100%;
+      width: 200%;            /* adjust how wide the wave covers */
+      z-index: 299999;
+
+      transform: scaleX(1) rotateZ(90deg); /* flips the wave horizontally */
+  }
+
+    .wave-left svg {
+      height: 100%;
+      width: 100%;
+      display: block;
+    }
+
+    .tea-selector {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 2rem;
+      margin-right: 5%;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      transform: translateY(-70px);
+    }
+
+    .tea-item {
+      flex: 1;
+      min-width: 100px;
+      max-width: 150px;
+      text-align: center;
+      margin-top: 10%;
+      animation: fadeSlideUp 1.2s ease both;
+    }
+
+    .tea-item img {
+      width: 100%;
+      border-radius: 12px;
+      transition: transform 0.4s ease;
+    }
+
+    .tea-item:hover img { transform: scale(1.05); }
+
+    .tea-item h3 {
+      margin-top: 1rem;
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+    }
+
+    .tea-item p {
+      font-size: 0.9rem;
+      color: #555;
+      margin: 0.3rem 0 1rem 0;
+    }
+
+    .tea-item button {
+      background: #2b2b2b;
+      color: white;
+      border: none;
+      font-size: 1rem;
+      padding: 0.5rem 1.4rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .tea-item button:hover {
+      background: #1f1f1f;
+      transform: scale(1.05);
+    }
+
+    .promo-inline {
+      background: rgba(255,255,255,0.6);
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #2b2b2b;
+    }
+
+  .promo-inline span {
+    color: #c23b22;
+    padding:5px;
+    border:1px solid #c23b22;
+    font-weight: 700;
+  }
+
+
+    /* ====== Slideshow Navigation ====== */
+  .slide-controls--teas {
+    position: absolute;
+    bottom: 5%;
+    left: 45%;
+    transform: translateX(-50%);
+    width: 98%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    pointer-events: none; /* keeps layout unaffected */
+  }
+
+  /* Dots / Bubbles */
+  .slide-dots--teas {
+    position: relative;
+    display: flex;
+    gap: 0.7rem;
+    transform: translateX(400px) translateY(-100px);
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+  }
+
+ .slide-dots--teas  .dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(43,43,43,0.25);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .slide-dots--teas .dot:hover {
+    background: rgba(43,43,43,0.5);
+  }
+.slide-dots--teas   .dot.active {
+    background: #2b2b2b;
+    transform: scale(1.2);
+  }
+
+    .promo-inline {
+      display: inline-block;
+      position: relative;
+      background: #f8fdf9;
+      border: 1.5px dashed #b7d3c6;
+      padding: 1rem 1.8rem;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      color: #2b2b2b;
+      font-family: "Playfair Display", serif;
+      line-height: 1.5;
+      box-shadow: 2px 3px 0 #cfe4d8;
+      transition: transform 0.3s ease;
+  }
+  .promo-inline:hover {
+    transform: rotate(-1deg) scale(1.02);
+  }
+  .promo-inline span {
+    background: #fef4ef;
+    color: #c23b22;
+    border: 1px solid #c23b22;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: "Inter", sans-serif;
+    box-shadow: inset 0 0 4px rgba(194,59,34,0.2);
+  }
+
+  nav{
+    padding:30px;
+  }
+
+    /* ====== Responsiveness ====== */
+    @media (max-width: 900px) {
+      .pj-tea-bg { width: 100%; clip-path: none; opacity: 0.25; }
+      .tea-lineup { display: none; }
+      .pj-tea-content { text-align: center; margin: 0 auto; }
+    }
+
+
+
+
+
+
+
+
+    .pj-sauce-spectrum{
+      background: linear-gradient(
+        180deg,
+        rgba(247, 228, 192, .2) 0%,
+        rgba(227, 199, 139, .5) 45%,
+        rgba(200, 167, 106, .6) 100%
+      ),
+      url("gradi.png");
+      background-size: cover;
+      background-position: center;
+
+      background-size: cover;
+      background-position: center;
+       padding:clamp(60px,6vw,120px) 5% 80px;
+      position:relative;
+      overflow:hidden;
+
+    }
+    .pj-sauce-inner{
+      max-width:1280px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:1fr 1.5fr;
+      gap:clamp(24px,5vw,64px);
+      align-items:center;
+      position:relative;
+      z-index:2;
+      padding-bottom:5% !important;
+
+    }
+    .pj-sauce-copy{
+      transform:translateY(-0px);
+    }
+    .pj-sauce-copy h2{
+      font-family:"Playfair Display",serif;
+      font-size:clamp(2.4rem,5vw,3.6rem);
+      margin-bottom:1rem;
+      color:#2b2b2b;
+    }
+    .pj-sauce-sub{font-size:1.1rem;line-height:1.6;color:#3a3a3a;margin-bottom:2rem;}
+    .pj-sauce-cta{
+      background:#2b2b2b;color:#fff;border:none;padding:.9rem 1.8rem;
+      border-radius:40px;font-weight:600;cursor:pointer;font-size:1rem;
+      transition:all .3s ease;box-shadow:0 6px 16px rgba(194,59,34,.1)
+    }
+    .pj-sauce-cta:hover{transform:translateY(-3px);background:#c23b22}
+
+    /* ===== Product Cards ===== */
+    .spectrum-rail{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:clamp(24px,2vw,40px);
+      justify-items:center;
+    }
+    .spectrum-item{
+      text-align:center;
+      background:rgba(255,255,255,0.6);
+      border-radius:16px;
+      background:#F3E2C4;
+      padding:1.2rem 1rem 1.6rem;
+      transition:transform .4s ease,box-shadow .4s ease;
+      cursor:pointer;position:relative;overflow:hidden;
+      box-shadow:0 4px 10px rgba(0,0,0,.05);
+    }
+    .spectrum-item:hover{
+      transform:translateY(-8px) scale(1.03);
+      box-shadow:0 12px 20px rgba(0,0,0,.08);
+    }
+    .spectrum-item img{width:100%;max-width:160px;transition:transform .4s ease;object-fit:contain;height:50%;}
+    .spectrum-item:hover img{transform:scale(1.05) rotate(-2deg)}
+    .spectrum-label{font-family:"Playfair Display",serif;font-size:1.3rem;margin-bottom:.5rem}
+    .spectrum-notes{font-size:.9rem;color:#555;opacity:.9;transition:opacity .3s ease}
+    .spectrum-item:hover .spectrum-notes{opacity:1}
+
+    /* ===== Pricing Bar ===== */
+    .pricing-bar{
+      display:flex;justify-content:center;align-items:center;gap:2rem;
+      margin:2.5rem auto 1.2rem;flex-wrap:wrap;
+      grid-column-span: 2;
+      grid-column: 1 / -1; /* ✨ spans the entire grid width */
+      background:#F3E2C4;
+      border-radius:40px;padding:.8rem 1.4rem;
+      box-shadow:0 4px 12px rgba(0,0,0,.05);
+      font-weight:600;color:#c23b22;
+    }
+    .pricing-bar span{font-family:"Playfair Display",serif}
+    .pricing-bar strong{color:#2b2b2b;margin-right:.4rem}
+
+    /* ===== Heat Section ===== */
+    .heat-section{
+      margin-top:2rem;
+      width:100%;
+      position:relative;
+      background:linear-gradient(to top,#ffe5d4 0%,#fff1e8 100%);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,.05);
+      transition:background 0.6s ease;
+    }
+    .flame-zone{position:relative;width:100%;height:200px;overflow:hidden;}
+    #flameCanvas{width:100%;height:100%;display:block;}
+
+    /* ===== Heat Meter (Slider) ===== */
+    .heat-meter{
+      text-align:center;
+      padding:1.5rem 1rem;
+      background:rgba(255,255,255,0.6);
+      backdrop-filter:blur(4px);
+      margin-top:-50px;
+      border-top:1px solid rgba(0,0,0,0.05);
+    }
+    .heat-bar{
+      height:12px;
+      width:80%;
+      margin:0 auto;
+      border-radius:8px;
+      background:rgba(0,0,0,0.05);
+      position:relative;
+      overflow:hidden;
+    }
+    .heat-fill{
+      position:absolute;
+      top:0;left:0;height:100%;
+      width:10%;
+      background:linear-gradient(to right,#6ed87b,#f9a54b,#f36b2f,#b80000);
+      border-radius:8px;
+      transition:width .6s ease;
+    }
+    .heat-label{
+      font-family:"Playfair Display",serif;
+      font-size:1.1rem;
+      margin-top:.8rem;
+      color:#2b2b2b;
+      transition:color .3s ease;
+    }
+    .secret-tips-inline {
+      background: linear-gradient(180deg, #F8E9D8 0%, #EED3A9 100%);
+      border-radius:16px;
+      padding:1.5rem 1.2rem;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      animation:fadeIn .6s ease;
+      min-height:180px;
+      overflow:hidden;
+      position:relative;
+      grid-column-span: 2;
+      grid-column: 1 / -1; /* ✨ spans the entire grid width */
+      background:#F3E2C4;
+        border-radius:16px;
+        padding:2rem 2rem 2.5rem;
+        box-shadow:0 4px 12px rgba(0,0,0,0.05);
+        text-align:center;
+        position:relative;
+        overflow:hidden;
+        margin-top:50px;
+    }
+
+    .secret-tips-inline h3 {
+      font-family:"Playfair Display",serif;
+      font-size:1.4rem;
+      margin-bottom:.8rem;
+      color:#2b2b2b;
+      border-bottom:2px solid #ff7f50;
+      display:inline-block;
+      padding-bottom:2px;
+    }
+
+    .tip-line {
+      opacity:0;
+      transition:opacity 0.8s ease;
+      font-size:0.95rem;
+      line-height:1.5;
+      color:#333;
+      position:absolute;
+      left:1.2rem;
+      right:1.2rem;
+    }
+
+    .tip-line.active {
+      opacity:1;
+      position:relative;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0;transform:translateY(10px);}
+      to {opacity:1;transform:translateY(0);}
+    }
+
+    /* responsive fix */
+    @media(max-width:900px){
+      .secret-tips-inline{grid-column:span 2;}
+    }
+
+    .slide-controls--hot {
+      position: absolute;
+      bottom: 15%;
+      left: 45%;
+      transform: translateX(-50%);
+      width: 98%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      pointer-events: none; /* keeps layout unaffected */
+    }
+
+
+    /* Dots / Bubbles */
+    .slide-dots--hot {
+      position: relative;
+      display: flex;
+      gap: 0.7rem;
+      transform: translateX(400px) translateY(-250px);
+      justify-content: center;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+  .slide-dots--hot  .dot {
+      width: 12px;
+      height: 12px;
+      background: rgba(43,43,43,0.25);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+  .slide-dots--hot  .dot:hover {
+      background: rgba(43,43,43,0.5);
+    }
+  .slide-dots--hot  .dot.active {
+      background: #2b2b2b;
+      transform: scale(1.2);
+    }
+    .leaf-container{
+      position:absolute;
+      left:0;
+      top:0;
+      height:100%;
+      width:100%;
+    }
+    .olive{
+      width:100px;
+      height:100px;
+      position:absolute;
+    }
+    .olive--1{
+      transform:rotateZ(80deg);
+      top:0;
+      left:0;
+
+    }
+    .olive--2{
+      transform:rotate(120deg) translateX(0);
+      top:-20%;
+      left:96%;
+      width:150px;
+      height:150px;
+    }
+    .olive--1{
+      transform:rotateZ(80deg);
+      top:0;
+      left:0;
+      transform:translateY(250px) rotateZ(190deg);
+      bottom:0%;
+      left:32%;
+      width:100px;
+      height:100px;
+    }
+    .olive--3{
+      transform:rotateZ(80deg);
+      top:0;
+      left:0;
+      transform:translateY(450px) rotateZ(240deg);
+      bottom:-10%;
+      left:99%;
+      width:200px;
+      height:200px;
+    }
+    .olive--4{
+      transform:rotateZ(80deg);
+      top:0;
+      left:-10%;
+      transform:translateY(0px) translateY(370px) rotateZ(-80deg);
+      bottom:-20%;
+
+      width:200px;
+      height:200px;
+    }
+    .olive--5{
+      transform:rotateZ(80deg);
+      top:-20%;
+      left:-10%;
+      transform:translateY(0px) translateY(0px) rotateZ(30deg);
+      bottom:-20%;
+
+      width:200px;
+      height:200px;
+    }
+    .grain{
+      width:120%;
+      position:absolute;
+      height:120%;
+      opacity:.5;
+      top:0;
+      left:0;
+      z-index:9;
+    }
+    .frontend{
+      position:relative;
+      z-index:999;
+    }
+
+    .merch-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      padding: 6rem 5%;
+      padding-bottom:0 !important;
+      flex-wrap: wrap;
+      background: linear-gradient(
+        180deg,
+        rgba(233, 245, 236, 0.98) 0%,
+        rgba(233, 245, 236, 0.98) 45%,
+        rgba(233, 245, 236, 0.98) 100%
+      ),
+      url("floral.png");
+      padding-bottom:10% !important;
+    }
+
+
+    .slide-controls--merch {
+      position: absolute;
+      bottom: 0%;
+      left: 30%;
+      transform: translateX(-50%);
+      width: 98%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      pointer-events: none; /* keeps layout unaffected */
+    }
+
+
+
+    /* Dots / Bubbles */
+    .slide-dots--merch {
+      position: relative;
+      display: flex;
+      gap: 0.7rem;
+      transform: translateX(400px) translateY(-100px);
+      justify-content: center;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+   .slide-dots--merch  .dot {
+      width: 12px;
+      height: 12px;
+      background: rgba(43,43,43,0.25);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .slide-dots--merch .dot:hover {
+      background: rgba(43,43,43,0.5);
+    }
+
+    .slide-dots--merch .dot.active {
+      background: #2b2b2b;
+      transform: scale(1.2);
+    }
+
+
+    /* LEFT SIDE TEXT */
+    .merch-text {
+      flex: 1 1 400px;
+      max-width: 500px;
+    }
+
+    .merch-text h1 {
+      font-family: var(--font-header);
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .merch-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .btns {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      border: 2px solid var(--olive);
+      transition: all 0.2s ease;
+    }
+
+    .btn.primary {
+      background: var(--olive);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      color: var(--olive);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* RIGHT SIDE PRODUCTS */
+    .new-arrivals {
+      flex: 1 1 500px;
+      text-align: left;
+    }
+
+    .new-arrivals h2 {
+      font-family: var(--font-header);
+      font-size: 2rem;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .new-arrivals p {
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .product-grid {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 1rem;
+    }
+
+    .product-card {
+      flex: 0 0 240px;
+      background: #fff;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+      scroll-snap-align: start;
+      padding: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .product-card h3 {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .product-card p {
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .merch-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .new-arrivals {
+        text-align: center;
+      }
+
+      .product-grid {
+        justify-content: center;
+      }
+    }
+
+    .merch-section{
+      position:relative;
+    }
+
+    .slideshow .slide {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  display: none;
+}
+
+.slideshow .slide.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes slideFadeIn {
+  from { opacity: 0; transform: translateY(50px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes slideFadeOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-50px) scale(0.98); }
+}
+
+
+  </style>
+  <body>
+      <div class="slideshow">
+          <div class="slide slide--1">
+            <section class="pj-showcase pj-tea">
+              <div class="pj-tea-bg">
+                <!-- SEO SVG Alt Strategy -->
+                <div class="wave-left">
+                  <svg id="wave--hero" viewBox="0 0 1440 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative wave">
+                    <defs>
+                      <!-- Match the tea slideshow gradient -->
+                      <linearGradient id="sw-gradient-0" x1="0" x2="0" y1="1" y2="0">
+                        <stop stop-color="#e9f5ec" offset="0%"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path fill="#e9f5ec"
+                      d="M0,294L80,269.5C160,245,320,196,480,212.3C640,229,800,310,960,294C1120,278,1280,163,1440,122.5C1600,82,1760,114,1920,163.3C2080,212,2240,278,2400,285.8C2560,294,2720,245,2880,187.8C3040,131,3200,65,3360,106.2C3520,147,3680,294,3840,302.2C4000,310,4160,180,4320,147C4480,114,4640,180,4800,228.7C4960,278,5120,310,5280,310.3C5440,310,5600,278,5760,228.7C5920,180,6080,114,6240,114.3C6400,114,6560,180,6720,171.5C6880,163,7040,82,7200,81.7C7360,82,7520,163,7680,236.8C7840,310,8000,376,8160,343C8320,310,8480,180,8640,138.8C8800,98,8960,147,9120,155.2C9280,163,9440,131,9600,138.8C9760,147,9920,196,10080,196C10240,196,10400,147,10560,106.2C10720,65,10880,33,11040,57.2C11200,82,11360,163,11440,204.2L11520,245L11520,490L0,490Z">
+                    </path>
+                  </svg>
+                </div>
+
+                <video autoplay muted loop playsinline poster="tea-green-ice.jpg">
+                  <source src="teas.mp4" type="video/mp4">
+                </video>
+                <canvas id="teaCondensation"></canvas>
+              </div>
+
+              <div class="tea-selector">
+                <div class="tea-item">
+                  <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/products/Untitled_1000x1000px_3000x3000px_15.png?v=1660608862" alt="Tropical Tea">
+                  <h3>Tropical</h3>
+                  <p>Bright, citrusy, and uplifting.</p>
+                  <button onclick="window.location.href='/products/tropical-tea'">View</button>
+                </div>
+
+                  <div class="tea-item">
+                    <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/products/Untitled_1000x1000px_3000x3000px_4_cc48c0af-d7f5-4f66-9e53-203669a83f5a.png?v=1740274484" alt="Green Tea">
+                    <h3>Green</h3>
+                    <p>Classic, smooth, antioxidant-rich.</p>
+                    <button onclick="window.location.href='/products/green-tea'">View</button>
+                  </div>
+
+                  <div class="tea-item">
+                    <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/products/Untitled_1000x1000px_3000x3000px_9_fb6b5741-9768-4e17-afcd-31af59f19085.png?v=1740274484" alt="Berry Hibiscus Tea">
+                    <h3>Berry Hibiscus</h3>
+                    <p>Floral, tangy, and full of color.</p>
+                    <button onclick="window.location.href='/products/berry-hibiscus'">View</button>
+                  </div>
+              </div>
+
+
+              <div class="pj-tea-content">
+                <div class="badge badge--teas">
+                  <p class="promo-inline">
+                     Buy 2 teas, get one for <span>75% off</span><br/> (Offer ends 12/1/2025).
+                  </p>
+                </div>
+                <h2>Brewed in the Wild</h2>
+                <p>Mediterranean herbs, sun-dried and hand-blended, steep your calm.</p>
+                <button onclick="window.location.href='/collections/teas'">Shop Teas</button>
+                <div class="lineup-container">
+                  <img src="lineup.png" alt="Pita Jungle Tea Lineup" class="tea-lineup" />
+
+
+                </div>
+              </div>
+
+              <!-- ====== Slideshow Controls ====== -->
+              <div class="slide-controls slide-controls--teas">
+                <div class="slide-dots slide-dots--teas">
+                  <span class="dot active" data-slide="1"></span>
+                  <span class="dot" data-slide="2"></span>
+                  <span class="dot " data-slide="3"></span>
+                </div>
+              </div>
+
+            </section>
+          </div>
+          <div class="slide slide--2">
+            <section class="pj-sauce-spectrum">
+
+              <div class="frontend" >
+                <div class="leaf-container">
+                    <img src = "olive.png" class="olive olive--1" />
+                    <img src = "olive.png" class="olive olive--2" />
+                    <img src = "olive.png" class="olive olive--3" />
+                    <img src = "olive.png" class="olive olive--4" />
+                    <img src = "olive.png" class="olive olive--5" />
+
+                </div>
+                <div class="slide-controls slide-controls--hot">
+                  <!-- <button class="slide-btn slide-btn--left" aria-label="Previous slide">‹</button> -->
+                  <div class="slide-dots slide-dots--hot">
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot active" data-slide="2"></span>
+                    <span class="dot" data-slide="3"></span>
+                  </div>
+                  <!-- <button class="slide-btn slide-btn--right" aria-label="Next slide">›</button> -->
+                </div>
+                <div class="pj-sauce-inner">
+
+                  <div class="pj-sauce-copy">
+                    <h2>From Mild to Wild</h2>
+                    <p class="pj-sauce-sub">Find your perfect burn, small-batch, locally sourced, flavor first.</p>
+                    <button class="pj-sauce-cta" onclick="window.location.href='/collections/hot-sauces'">Shop Hot Sauces</button>
+
+                    <div class="secret-tips-inline">
+                        <h3>Secret Tips</h3>
+                        <div class="tip-line active">
+                          Add our <strong>Red Sriracha</strong> to tahini sauce for an extra kick, perfect on pizzas or falafel salad.
+                        </div>
+                        <div class="tip-line">
+                          Mix a spoonful of our <strong>Green Sriracha</strong> into your hummus to get a vibrant, spicy bite every time.
+                        </div>
+                        <div class="tip-line">
+                         Feeling risky? Stir the <strong>Ghost Sriracha</strong> into soups or burgers and brace for impact.
+                        </div>
+                      </div>
+                  </div>
+
+                  <div class="spectrum-rail">
+                    <article class="spectrum-item" data-heat="Mild">
+                      <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/files/small_icon_3_1.png?v=1660512983" alt="Spicy Hot Sauce">
+
+                      <h3 class="spectrum-label">Red</h3>
+                      <p class="spectrum-notes">Roasted pepper • sweet paprika • olive finish</p>
+                    </article>
+                    <article class="spectrum-item" data-heat="Spicy">
+                      <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/files/small_icon_3_2.png?v=1660512982" alt="Mild Hot Sauce">
+
+                      <h3 class="spectrum-label">Green</h3>
+                      <p class="spectrum-notes">Chili-garlic • lemon zest • sea salt</p>
+                    </article>
+                    <article class="spectrum-item" data-heat="Fire">
+                      <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/files/small_icon_3_3.png?v=1660512982" alt="Fire Hot Sauce">
+                      <h3 class="spectrum-label">Ghost</h3>
+                      <p class="spectrum-notes">Smoked chili • cumin • deep tomato</p>
+                    </article>
+                    <div class="pricing-bar">
+                      <span><strong>Buy 1:</strong> $9.99 each</span>
+                      <span><strong>Buy 2:</strong> $8.99 each</span>
+                      <span><strong>Buy 3:</strong> $6.99 each</span>
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                </div>
+
+            </section>
+
+          </div>
+          <div class="slide slide--3">
+            <section class="merch-section">
+              <!-- LEFT: Hero Text -->
+              <div class="slide-controls slide-controls--merch">
+                <div class="slide-dots slide-dots--merch">
+                  <span class="dot" data-slide="1"></span>
+                  <span class="dot " data-slide="2"></span>
+                  <span class="dot active" data-slide="3"></span>
+                </div>
+              </div>
+              <div class="merch-text">
+                <h1>The Art of Carrying Healthy</h1>
+                <p>Shop our exclusive t-shirt collection — where style meets sustainability and every design tells a story of flavor, art, and Mediterranean life.</p>
+                <div class="btns">
+                  <a href="#" class="btn primary">Shop Now</a>
+                  <a href="#" class="btn secondary">See Collection</a>
+                </div>
+              </div>
+
+              <!-- RIGHT: Product Section -->
+              <div class="new-arrivals">
+                <h2>New Arrivals</h2>
+                <p>Our hand-printed “Eat Better Feel Beautiful” shirts are now available.</p>
+
+                <div class="product-grid">
+                  <div class="product-card">
+                    <img src="t4.png" alt="Pita Jungle T-Shirt" />
+                    <h3>Eat Better Feel Beautiful Tee</h3>
+                    <p>$22</p>
+                  </div>
+                  <div class="product-card">
+                    <img src="art.png" alt="Pita Jungle Tee" />
+                    <h3>The Art of Eating Healthy Tee</h3>
+                    <p>$24</p>
+                  </div>
+                  <div class="product-card">
+                    <img src="t6.png" alt="Olive Leaf Tee" />
+                    <h3>Olive Leaf Tee</h3>
+                    <p>$26</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+      </div>
+
+      <script>
+  document.addEventListener("DOMContentLoaded", () => {
+  const slides = document.querySelectorAll(".slideshow .slide");
+  const allDots = document.querySelectorAll(".slide-dots--teas .dot, .slide-dots--hot .dot, .slide-dots--merch .dot");
+
+  let currentSlide = 0;
+
+  // Initialize: show only first slide
+  slides.forEach((slide, i) => {
+    slide.style.display = i === 0 ? "block" : "none";
+    slide.style.opacity = i === 0 ? 1 : 0;
+  });
+
+  // Handle slide transitions
+  const showSlide = (index) => {
+    if (index === currentSlide) return;
+
+    const prevSlide = slides[currentSlide];
+    const nextSlide = slides[index];
+
+    prevSlide.classList.remove("active");
+    nextSlide.classList.add("active");
+
+    // Animate out previous slide
+    prevSlide.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+    prevSlide.style.opacity = 0;
+    prevSlide.style.transform = "translateY(40px)";
+    setTimeout(() => {
+      prevSlide.style.display = "none";
+    }, 700);
+
+    // Animate in next slide
+    nextSlide.style.display = "block";
+    nextSlide.style.opacity = 0;
+    nextSlide.style.transform = "translateY(40px)";
+    setTimeout(() => {
+      nextSlide.style.transition = "opacity 0.9s ease, transform 0.9s ease";
+      nextSlide.style.opacity = 1;
+      nextSlide.style.transform = "translateY(0)";
+    }, 50);
+
+    // Sync dots
+    allDots.forEach(dot => dot.classList.remove("active"));
+    document.querySelectorAll(`.dot[data-slide="${index + 1}"]`).forEach(d => d.classList.add("active"));
+
+    currentSlide = index;
+  };
+
+  // Dot click listeners
+  allDots.forEach(dot => {
+    dot.addEventListener("click", () => {
+      const slideIndex = parseInt(dot.getAttribute("data-slide")) - 1;
+      showSlide(slideIndex);
+    });
+  });
+});
+</script>
+
+  </body>
+</html>

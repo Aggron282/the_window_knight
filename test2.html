@@ -3,71 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get a Quote | The Window Knight</title>
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-  <link href='./assets/css/quoter.css' rel="stylesheet" type="text/css">
+  <title>Pita Jungle | The Art of Eating Healthy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #fafafa;
+      color: #2b2b2b;
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ====== Section Wrapper ====== */
+    
+  </style>
 </head>
 <body>
-  <div class="container">
-    <div class="progress-bar"><div class="progress" id="progress"></div></div>
-    <form id="quoteForm">
-      <div class="step active" data-step="1">
-        <div class="form-group">
-          <label for="screenCount">How many screens?</label>
-          <input type="number" id="screenCount" required />
-        </div>
-        <div class="form-group">
-          <label for="largePanes">Large panes:</label>
-          <input type="number" id="largePanes" required />
-        </div>
-        <div class="form-group">
-          <label for="regularPanes">Regular panes:</label>
-          <input type="number" id="regularPanes" required />
-        </div>
-        <div class="form-group">
-          <label for="smallPanes">Small panes:</label>
-          <input type="number" id="smallPanes" required />
-        </div>
-        <button type="button" onclick="nextStep(1)">Next</button>
+
+  <nav>
+    <p> Pita Jungle</p>
+  </nav>
+  <!-- ====== Pita Jungle Green Flow Tea Section ====== -->
+  <section class="pj-showcase pj-tea">
+    <div class="pj-tea-bg">
+      <!-- SEO SVG Alt Strategy -->
+      <div class="wave-left">
+        <svg id="wave--hero" viewBox="0 0 1440 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative wave">
+          <defs>
+            <!-- Match the tea slideshow gradient -->
+            <linearGradient id="sw-gradient-0" x1="0" x2="0" y1="1" y2="0">
+              <stop stop-color="#e9f5ec" offset="0%"></stop>
+            </linearGradient>
+          </defs>
+          <path fill="#e9f5ec"
+            d="M0,294L80,269.5C160,245,320,196,480,212.3C640,229,800,310,960,294C1120,278,1280,163,1440,122.5C1600,82,1760,114,1920,163.3C2080,212,2240,278,2400,285.8C2560,294,2720,245,2880,187.8C3040,131,3200,65,3360,106.2C3520,147,3680,294,3840,302.2C4000,310,4160,180,4320,147C4480,114,4640,180,4800,228.7C4960,278,5120,310,5280,310.3C5440,310,5600,278,5760,228.7C5920,180,6080,114,6240,114.3C6400,114,6560,180,6720,171.5C6880,163,7040,82,7200,81.7C7360,82,7520,163,7680,236.8C7840,310,8000,376,8160,343C8320,310,8480,180,8640,138.8C8800,98,8960,147,9120,155.2C9280,163,9440,131,9600,138.8C9760,147,9920,196,10080,196C10240,196,10400,147,10560,106.2C10720,65,10880,33,11040,57.2C11200,82,11360,163,11440,204.2L11520,245L11520,490L0,490Z">
+          </path>
+        </svg>
       </div>
-      <div class="step" data-step="2">
-        <div class="form-group">
-          <label for="secondStory">Second story panes?</label>
-          <select id="secondStory" required>
-            <option value="">Select</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="interiorExterior">Interior & Exterior?</label>
-          <select id="interiorExterior" required>
-            <option value="">Select</option>
-            <option value="both">Both</option>
-            <option value="exterior">Exterior Only</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="deepTracks">Deep clean tracks?</label>
-          <select id="deepTracks" required>
-            <option value="">Select</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-        </div>
-        <button type="button" onclick="nextStep(2)">Next</button>
+
+      <video autoplay muted loop playsinline poster="tea-green-ice.jpg">
+        <source src="teas.mp4" type="video/mp4">
+      </video>
+      <canvas id="teaCondensation"></canvas>
+    </div>
+
+    <div class="tea-selector">
+      <div class="tea-item">
+        <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/products/Untitled_1000x1000px_3000x3000px_15.png?v=1660608862" alt="Tropical Tea">
+        <h3>Tropical</h3>
+        <p>Bright, citrusy, and uplifting.</p>
+        <button onclick="window.location.href='/products/tropical-tea'">View</button>
       </div>
-      <div class="step" data-step="3">
-        <div class="form-group">
-          <label for="address">Address (to calculate mileage)</label>
-          <input type="text" id="address" required />
+
+        <div class="tea-item">
+          <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/products/Untitled_1000x1000px_3000x3000px_4_cc48c0af-d7f5-4f66-9e53-203669a83f5a.png?v=1740274484" alt="Green Tea">
+          <h3>Green</h3>
+          <p>Classic, smooth, antioxidant-rich.</p>
+          <button onclick="window.location.href='/products/green-tea'">View</button>
         </div>
-        <button type="submit">Submit</button>
+
+        <div class="tea-item">
+          <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/products/Untitled_1000x1000px_3000x3000px_9_fb6b5741-9768-4e17-afcd-31af59f19085.png?v=1740274484" alt="Berry Hibiscus Tea">
+          <h3>Berry Hibiscus</h3>
+          <p>Floral, tangy, and full of color.</p>
+          <button onclick="window.location.href='/products/berry-hibiscus'">View</button>
+        </div>
+    </div>
+
+
+    <div class="pj-tea-content">
+      <div class="badge badge--teas">
+        <p class="promo-inline">
+           Buy 2 teas, get one for <span>75% off</span><br/> (Offer ends 12/1/2025).
+        </p>
       </div>
-    </form>
-  </div>
-  <div class="loader-overlay" id="loader"><div class="loader"></div></div>
-  <div class="success-container" id="success"><h2>✅ Quote Submitted Successfully!</h2></div>
-  <script src = "./assets/js/quoter.js"></script>
+      <h2>Brewed in the Wild</h2>
+      <p>Mediterranean herbs, sun-dried and hand-blended, steep your calm.</p>
+      <button onclick="window.location.href='/collections/teas'">Shop Teas</button>
+      <div class="lineup-container">
+        <img src="lineup.png" alt="Pita Jungle Tea Lineup" class="tea-lineup" />
+
+
+      </div>
+    </div>
+
+    <!-- ====== Slideshow Controls ====== -->
+    <div class="slide-controls">
+      <!-- <button class="slide-btn slide-btn--left" aria-label="Previous slide">‹</button> -->
+      <div class="slide-dots">
+        <span class="dot active" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+        <span class="dot" data-slide="3"></span>
+      </div>
+      <!-- <button class="slide-btn slide-btn--right" aria-label="Next slide">›</button> -->
+    </div>
+
+  </section>
+
+  <!-- ====== Canvas Condensation Effect ====== -->
+  <script>
+    const canvas = document.getElementById('teaCondensation');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let drops = Array(100).fill().map(() => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.5,
+      s: Math.random() * 0.5 + 0.2
+    }));
+
+    function drawDrops() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      drops.forEach(d => {
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+        d.y += d.s;
+        if (d.y > canvas.height) {
+          d.y = 0;
+          d.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(drawDrops);
+    }
+    drawDrops();
+  </script>
 </body>
 </html>
