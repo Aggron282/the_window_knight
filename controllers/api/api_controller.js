@@ -4,9 +4,12 @@ var rootDir = require("./../../util/path.js");
 const ReviewDiscount = require('../../models/review_discount.js');
 const { sendReviewRequestEmail } = require('./../../util/emailer.js');
 const Blog = require("./../../models/blog.js");
+
 const GetReviewPage = (req,res,next)=>{
   res.render(path.join(rootDir,"views","/api/review.ejs"));
 }
+
+
 
 const GetRedeemPage = (req,res,next)=>{
   res.render(path.join(rootDir,"views","/api/redeem.ejs"));

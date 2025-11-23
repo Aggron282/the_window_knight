@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Window Knight Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href = "/assets/css/admin/dashboard.css"/>
+  <link rel="stylesheet" href = "/assets/css/admin/jobs.css"/>
+</head>
+<body>
+  <header>
+    <h3>Window Knight Admin</h3>
+    <div class="profile-dropdown">
+      <i class="fas fa-user-circle fa-2x"></i>
+      <div class="profile-dropdown-content">
+        <a href="#">Main Site</a>
+        <a href="#">Change Password</a>
+        <a href="#">Download Data</a>
+        <a href="#">Logout</a>
+      </div>
+    </div>
+  </header>
+  <nav class="toolbar-dashboard">
+    <a href="/admin/emailer"><i class="fas fa-envelope"></i> Emailer</a>
+    <a href="/admin/blogger"><i class="fas fa-pen-nib"></i> Blogger</a>
+    <a href="/admin/jobs"><i class="fas fa-calendar-alt"></i> Scheduler</a>
+    <a href="#"><i class="fas fa-chart-line"></i> Sales</a>
+    <a href="#"><i class="fas fa-file-invoice-dollar"></i> Online Quotes</a>
+    <a href="#"><i class="fas fa-wallet"></i> Finances</a>
+    <a href="#"><i class="fas fa-brain"></i> AI Journal</a>
+    <a href="#"><i class="fas fa-image"></i> Image Uploader</a>
+    <a href="/admin/prospect"><i class="fas fa-plug"></i> Prospects </a>
+  </nav>
+  <nav class="toolbar-dashboard--2">
+    <div><i class="fas fa-person"></i> Job List</div>
+    <div><i class="fas fa-calendar"></i> Schedule</div>
+    <div ><i class="fas fa-dollar"></i> Revenue</div>
+  </nav>
+
+
+
+<div class="toolbar">
+
+  <div class="toolbar-left">
+    <button id="prevWeek" class="wk-btn">⟵ Previous</button>
+  <div class="week-title" id="weekTitle">Week of …</div>
+
+  <button id="nextWeek" class="wk-btn">Next ⟶</button>
+
+  <div class="legend" aria-label="Legend">
+    <span class="dot free"></span> Free
+    <span class="dot taken"></span> Booked
+  </div>
+
+</div>
+
+  <div class="toolbar-right">
+
+      <select id="yearSelect" class="wk-btn">
+        <!-- populated by JS with current year +/- 1 -->
+      </select>
+
+      <button id="addJobBtn" class="wk-btn primary add-wk">+ Add Job</button>
+
+  </div>
+
+</div>
+
+<main class="calendar-wrap">
+  <table class="calendar" id="calendarTable" aria-label="Weekly calendar">
+    <thead>
+      <tr>
+        <th>Time</th>
+        <!-- JS injects 7 day headers with date labels -->
+      </tr>
+    </thead>
+    <tbody>
+      <!-- JS injects time rows and cells -->
+    </tbody>
+  </table>
+</main>
+
+
+<div class="modal-backdrop" id="jobModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header>
+      <h3 id="modalTitle">Add Job</h3>
+      <button id="closeModal" class="wk-btn ghost" aria-label="Close">✕</button>
+    </header>
+    <form id="jobForm">
+      <div class="content">
+        <input type="hidden" id="jobId" name="id" />
+
+        <div class="row">
+          <div class="field">
+            <label for="jobMode">Add Job Type</label>
+            <select id="jobMode">
+              <option value="new">Create New Job</option>
+              <option value="existing">Use Existing Job</option>
+            </select>
+          </div>
+
+          <div class="field" id="existingJobSelector" style="display:none;">
+            <label for="existingJob">Select Existing Job</label>
+            <select id="existingJob"></select>
+          </div>
+          <div class="field">
+            <label for="clientName">Client Name</label>
+            <input id="clientName" name="clientName" required />
+          </div>
+          <div class="field">
+            <label for="price">Price ($)</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="location">Address</label>
+          <input id="location" name="location" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Contact Email</label>
+          <input id="email" name="email" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number </label>
+          <input id="phone_number" name="phone_number" required />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="time">Time</label>
+            <input id="time" name="time" type="time" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="recurrence">Recurrence</label>
+            <select id="recurrence" name="recurrence">
+              <option>One-Time</option>
+              <option>Weekly</option>
+              <option>Bi-Weekly</option>
+              <option>Monthly</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="actions">
+        <button type="submit" id="submitBtn" class="wk-btn primary"> Add </button>
+        <button type="button" id="completeBtn" class="wk-btn">Mark Complete</button>
+        <button type="button" id="failedBtn" class="wk-btn">Mark Failed</button>
+        <button type="button" id="deleteBtn" class="wk-btn">Delete</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script src = "/assets/js/admin/jobs.js"> </script>
+
+</body>
+
+</html>

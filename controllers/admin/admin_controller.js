@@ -20,6 +20,7 @@ const enums = require("./../../util/enums.js");
 const utility = require("./admin_utility.js");
 const email_sensitive = require("./../../util/sensitive.js").email;
 const server = require("./../../server.js");
+const Job = require("./../../models/jobs.js");
 
 require("dotenv").config();
 
@@ -41,12 +42,83 @@ const transport = nodemailer.createTransport({
 
 let data = null;
 
+
+const MarkJobStatus = async (req, res) => {
+  try {
+    const job = await Job.findByIdAndUpdate(
+      req.params.id,
+      { status: req.body.status },
+      { new: true }
+    );
+    res.json(job);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+
+
 // GET: Blog Page
 const GetBlogPage = async (req, res) => {
   var blogs = await Blog.find({});
   console.log(blogs)
   res.render(path.join(rootDir, "views", "/admin/layout/blog/blog.ejs"), { blogs: blogs });
 };
+
+const UpdateJobs = async (req, res) => {
+  try {
+    const job = await Job.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(job);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+}
+
+
+const GetOneJobData = async (req, res) => {
+  try {
+    var job = await Job.findById({_id:req.params.id});
+    res.json({job:job});
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+}
+
+
+
+const DeleteJobs = async (req, res) => {
+  try {
+    await Job.findByIdAndDelete(req.params.id);
+    res.json({ message: "Job deleted" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+}
+
+const PostJobs = async (req, res) => {
+  try {
+    const job = new Job(req.body);
+    await job.save();
+    res.status(201).json(job);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+}
+
+const GetJobsData = async (req, res) => {
+  try {
+    const jobs = await Job.find().sort({ date: 1 });
+    res.json(jobs);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+}
+
+const GetJobsPage = async (req, res) => {
+  var blogs = await Blog.find({});
+  console.log(blogs)
+  res.render(path.join(rootDir, "views", "/admin/scheduler.ejs"));
+};
+
 
 // GET: Admin Dashboard
 const GetIndexPage = async (req, res, next) => {
@@ -265,5 +337,12 @@ module.exports = {
   PostBlog,
   SubscribeUser,
   GetIndexPage,
-  GetBlogPage
+  GetBlogPage,
+  GetJobsPage,
+  UpdateJobs,
+  GetJobsData,
+  MarkJobStatus,
+  PostJobs,
+  DeleteJobs,
+  GetOneJobData
 };

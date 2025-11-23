@@ -6,19 +6,24 @@ const nodemailer = require("nodemailer");
 const Prospect = require("../../models/prospects.js");
 const EmailTemplate = require("../../models/email_template.js");
 
-// ✅ Safe initialization
+// ---------------------------------------------------------
+// OPENAI CLIENT INITIALIZATION
+// ---------------------------------------------------------
 let openai = null;
 if (process.env.OPENAI_KEY && process.env.OPENAI_KEY.trim() !== "") {
   try {
     openai = new OpenAI({ apiKey: process.env.OPENAI_KEY });
+    console.log("✅ OpenAI client initialized.");
   } catch (err) {
-    console.warn("⚠️ OpenAI client failed to initialize:", err.message);
+    console.warn("⚠️ Failed to initialize OpenAI:", err.message);
   }
 } else {
   console.warn("⚠️ OPENAI_KEY missing — AI features disabled.");
 }
 
-// ✅ Blog generator (works with or without AI)
+// ---------------------------------------------------------
+// BLOG GENERATOR (unchanged)
+// ---------------------------------------------------------
 const AIGenerateBlog = async (req, res) => {
   const { prompt, existing } = req.body;
 
@@ -71,19 +76,28 @@ HTML:
   }
 };
 
-// ✅ Email generator with fallback
+// ---------------------------------------------------------
+// AI EMAIL GENERATOR + SENDER (FULLY FIXED)
+// ---------------------------------------------------------
 const AIGenerateAndSendEmails = async (req, res) => {
   const { templateId, prospectIds } = req.body;
 
-  const template = await EmailTemplate.find({ _id: templateId });
-  const { title, subject, body } = template[0];
-  console.log(title, subject, body);
-
   if (!Array.isArray(prospectIds) || prospectIds.length === 0) {
-    return res
-      .status(400)
-      .json({ success: false, message: "No prospect IDs provided." });
+    return res.status(400).json({
+      success: false,
+      message: "No prospect IDs provided.",
+    });
   }
+
+  const template = await EmailTemplate.findOne({ _id: templateId });
+  if (!template) {
+    return res.status(404).json({
+      success: false,
+      message: "Email template not found.",
+    });
+  }
+
+  const { subject, body } = template;
 
   const transporter = nodemailer.createTransport({
     service: "gmail",
@@ -93,38 +107,76 @@ const AIGenerateAndSendEmails = async (req, res) => {
     },
   });
 
-  let results = [];
   const prospects = await Prospect.find({ _id: { $in: prospectIds } });
+  let results = [];
 
   for (const prospect of prospects) {
     try {
-      let htmlEmail = `<p>Hi ${prospect.name || "there"},</p>
-      <p>This is Marco from The Window Knight. Just wanted to follow up and see if your business could use some professional window cleaning. We work with many local storefronts and would be happy to stop by for a quote.</p>
-      <p>Best,<br>Marco Khodr MacEwen<br>480-822-0511<br>marco@thewindowknight.com</p>`;
+      let htmlEmail = "";
 
       if (openai) {
+        // --------------------------------------------------
+        // AI EMAIL GENERATION (FULLY FIXED)
+        // --------------------------------------------------
         const chatResponse = await openai.chat.completions.create({
           model: "gpt-4.1",
           messages: [
             {
               role: "system",
-              content: `You're a professional email copywriter for a window cleaning business.`,
+              content: `
+                You are an expert cold-email copywriter for The Window Knight.
+                Rewrite the user's provided email template into a fully personalized,
+                professional outreach email in clean HTML. DO NOT repeat the original text.
+                Rewrite it completely. Keep it short and friendly. no emdashes. get rid of the weird bug where it shows the text html at the top, no - or emdashes at all.
+                Always include this signature block:
+
+                Best,
+                Marco Khodr MacEwen
+                Owner – The Window Knight
+                480-822-0511
+                marco@thewindowknight.com
+              `.trim(),
             },
             {
               role: "user",
-              content: `Prospect: ${prospect.name}\nBusiness Type: ${
-                prospect.businessType || "Unknown"
-              }\nPrompt: ${body}`,
+              content: `
+                Prospect Name: ${prospect.name}
+                Business Type: ${prospect.businessType || "Unknown"}
+                You are an expert cold-email copywriter for The Window Knight.
+                Rewrite the user's provided email template into a fully personalized,
+                professional outreach email in clean HTML. DO NOT repeat the original text.
+                Rewrite it completely. Keep it short and friendly. no emdashes. get rid of the weird bug where it shows the text html at the top, no - or emdashes at all.
+                Always include this signature block:
+
+                Best,
+                Marco Khodr MacEwen
+                Owner – The Window Knight
+                480-822-0511
+                marco@thewindowknight.com
+                "${body}"
+              `.trim(),
             },
           ],
         });
+
         htmlEmail = chatResponse.choices[0].message.content;
       } else {
-        console.warn(
-          `⚠️ No AI available. Using default template for ${prospect.email}`
-        );
+        // FALLBACK (no AI)
+        htmlEmail = `
+          <p>Hi ${prospect.name || "there"},</p>
+          <p>This is Marco from The Window Knight. Just wanted to follow up and see if you need any window cleaning help. We clean many storefronts near you and would be happy to stop by for a quote.</p>
+
+          <p>Best,<br>
+          Marco Khodr MacEwen<br>
+          Owner – The Window Knight<br>
+          480-822-0511<br>
+          marco@thewindowknight.com</p>
+        `;
       }
 
+      // --------------------------------------------------
+      // SEND EMAIL
+      // --------------------------------------------------
       await transporter.sendMail({
         from: `"The Window Knight" <${process.env.SMTP_EMAIL}>`,
         to: prospect.email,
@@ -139,7 +191,7 @@ const AIGenerateAndSendEmails = async (req, res) => {
         status: "sent",
       });
     } catch (err) {
-      console.error(`Error sending to ${prospect.email}:`, err);
+      console.error(`Error sending to ${prospect.email}:`, err.message);
       results.push({
         id: prospect._id,
         email: prospect.email,
@@ -153,6 +205,7 @@ const AIGenerateAndSendEmails = async (req, res) => {
   return res.json({ success: true, results });
 };
 
+// ---------------------------------------------------------
 module.exports = {
   AIGenerateBlog,
   AIGenerateAndSendEmails,

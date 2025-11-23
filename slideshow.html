@@ -820,6 +820,79 @@
 }
 
 
+
+@media screen (max-width:720px) and (orientation:portrait){
+
+  .tea-selector{
+    grid-template-columns: repeat(2,1fr);
+    margin-top:15rem;
+    margin-right:5%;
+    transform:translateY(-40px);
+    width:40%;
+  }
+
+  .pj-tea-bg {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 20%;
+    height: 80%;
+  }
+
+  .pj-tea-content {
+    position: relative;
+    z-index: 5;
+    max-width: 550px;
+    padding: 0% 5% 5%;
+    text-align: left;
+    transform: translateY(-600px) translateX(400px);
+  }
+
+
+  .pj-showcase {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    display: block;
+    align-items: center;
+    padding-left: 5%;
+    overflow: hidden;
+    background: #e9f5ec;
+    background: linear-gradient(180deg, #e9f5ecfa 0% 45%, #e9f5ecfa), url(/cdn/shop/files/floral2_eddccdaf-e9de-40c4-a701-4436cbb1b323.png?v=1760349540);
+    transform: translateY(-40px);
+    background-position: center;
+  }
+
+  .hero-text {
+    background: linear-gradient(135deg, #f8fff7, #fffaf2);
+    padding: 3rem 3rem .5rem;
+    margin-bottom: 30px;
+    display: inline-block;
+    box-shadow: 0 10px 25px #0000000d;
+    border-radius: 12px;
+  }
+
+  .promo-banner {
+
+    font-size: 2rem;
+
+    margin-top: 40px;
+  }
+
+  .pj-tea-bg {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 20%;
+    height: 80%;
+  }
+
+  .wave-left{
+    visibility: hidden;
+  }
+
+}
+
   </style>
   <body>
       <div class="slideshow">
@@ -842,7 +915,7 @@
                 </div>
 
                 <video autoplay muted loop playsinline poster="tea-green-ice.jpg">
-                  <source src="teas.mp4" type="video/mp4">
+                  <source src="https://cdn.shopify.com/videos/c/o/v/fe5013db48af4889a7eb776a942a566b.mp4" type="video/mp4">
                 </video>
                 <canvas id="teaCondensation"></canvas>
               </div>
@@ -881,7 +954,7 @@
                 <p>Mediterranean herbs, sun-dried and hand-blended, steep your calm.</p>
                 <button onclick="window.location.href='/collections/teas'">Shop Teas</button>
                 <div class="lineup-container">
-                  <img src="lineup.png" alt="Pita Jungle Tea Lineup" class="tea-lineup" />
+                  <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/files/lineup.png?v=1760349536" alt="Pita Jungle Tea Lineup" class="tea-lineup" />
 
 
                 </div>
@@ -903,11 +976,11 @@
 
               <div class="frontend" >
                 <div class="leaf-container">
-                    <img src = "olive.png" class="olive olive--1" />
-                    <img src = "olive.png" class="olive olive--2" />
-                    <img src = "olive.png" class="olive olive--3" />
-                    <img src = "olive.png" class="olive olive--4" />
-                    <img src = "olive.png" class="olive olive--5" />
+                    <img src = "https://cdn.shopify.com/s/files/1/0300/2577/7251/files/olive.png?v=1760349539" class="olive olive--1" />
+                    <img src = "https://cdn.shopify.com/s/files/1/0300/2577/7251/files/olive.png?v=1760349539" class="olive olive--2" />
+                    <img src = "https://cdn.shopify.com/s/files/1/0300/2577/7251/files/olive.png?v=1760349539" class="olive olive--3" />
+                    <img src = "https://cdn.shopify.com/s/files/1/0300/2577/7251/files/olive.png?v=1760349539" class="olive olive--4" />
+                    <img src = "https://cdn.shopify.com/s/files/1/0300/2577/7251/files/olive.png?v=1760349539" class="olive olive--5" />
 
                 </div>
                 <div class="slide-controls slide-controls--hot">
@@ -1000,20 +1073,16 @@
 
                 <div class="product-grid">
                   <div class="product-card">
-                    <img src="t4.png" alt="Pita Jungle T-Shirt" />
-                    <h3>Eat Better Feel Beautiful Tee</h3>
-                    <p>$22</p>
+                    <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/files/unisex-staple-t-shirt-black-heather-back-68f9d9d42b2b9.png?v=1761204812" alt="Pita Jungle T-Shirt" />
+                    <h3>Limited Edition Scottsdale Shirt</h3>
+                    <p>$29.99</p>
                   </div>
                   <div class="product-card">
-                    <img src="art.png" alt="Pita Jungle Tee" />
-                    <h3>The Art of Eating Healthy Tee</h3>
-                    <p>$24</p>
+                    <img src="https://cdn.shopify.com/s/files/1/0300/2577/7251/files/all-over-print-tote-bag-yellow-15x15-front-68f9d6528e4a2.png?v=1761206030" alt="Pita Jungle Tee" />
+                    <h3>Seasonal Tote Bag</h3>
+                    <p>$29.99</p>
                   </div>
-                  <div class="product-card">
-                    <img src="t6.png" alt="Olive Leaf Tee" />
-                    <h3>Olive Leaf Tee</h3>
-                    <p>$26</p>
-                  </div>
+
                 </div>
               </div>
             </section>
