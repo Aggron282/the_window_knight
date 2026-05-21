@@ -1,6 +1,6 @@
 /* Quote Section */
 .quote-section {
-  background: url('/assets/images/pricing.png') no-repeat center center;
+  background: url('/assets/images/pricing2.png') no-repeat center center;
   background-size: cover;
   padding: 5vh 5vw;
   min-height: 90vh;
@@ -38,7 +38,9 @@
 /* Radar-style Button */
 .pulse-button {
   position: relative;
-  padding:5%;
+  padding:3%;
+  padding-top: 7%;
+  padding-bottom: 7%;
   border-radius: 50%;
   background: radial-gradient(circle, #001f2f 60%, #003e52 100%);
   display: flex;
@@ -46,7 +48,7 @@
   align-items: center;
   justify-content: center;
   margin-left: 10%;
-  transform: translateX(-350px) translateY(50px) !important;
+  /* transform: translateX(-350px) translateY(50px) !important; */
   text-decoration: none;
   overflow: visible;
   margin-top: 30%;

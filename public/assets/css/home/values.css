@@ -9,7 +9,8 @@
   background-size: cover;
   overflow: hidden;
   color: white;
-background-image: linear-gradient(rgba(75, 25, 64, 1), rgba(75, 25, 64, .5)), url(./../../images/wet_new.png);
+  background-position:center top;
+background-image: linear-gradient(rgba(75, 25, 64, .7), rgba(75, 25, 64, .5)), url(./../../images/what_we_do_6.png);
 }
 
 .values-left h2 {
@@ -22,6 +23,7 @@ background-image: linear-gradient(rgba(75, 25, 64, 1), rgba(75, 25, 64, .5)), ur
 .values-left p {
   font-size: 3rem;
   font-weight: 600;
+  font-weight: normal;
   margin-bottom: 2rem;
 }
 
@@ -29,14 +31,14 @@ background-image: linear-gradient(rgba(75, 25, 64, 1), rgba(75, 25, 64, .5)), ur
   font-size: 3rem;
   color: white;
   font-weight: bold;
-  border-bottom: 2px solid white;
+  border-bottom: 2px solid white !important;
   text-decoration: none;
   transition: 0.3s;
 }
 
 .values-left a:hover {
-  color: #00bfff;
-  border-color: #00bfff;
+  color: #00bfff !important;
+  border-color: #00bfff !important;
 }
 
 .values-grid {
