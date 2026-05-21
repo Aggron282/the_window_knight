@@ -1,11 +1,11 @@
 .what-we-do {
   background: linear-gradient(to right, rgba(0, 35, 50, 1),rgba(0, 35, 50, .95), rgba(0, 35, 50, 0.5)),
-              url('./../../images/what_we_do_new.png') center/cover no-repeat;
+              url('./../../images/what_we_do_8_scottsdale.png') center/cover no-repeat;
   color: white;
   padding: 6rem 2rem;
   font-family: 'Montserrat', sans-serif;
   display: flex;
-  
+
   /* justify-content: center; */
 }
 
@@ -29,7 +29,7 @@
 
 .bg-image {
   flex: 1 1 400px;
-  background: url('./../../images/what_we_do_new.png') center/cover no-repeat;
+  background: url('./../../images/what_we_do_8_scottsdale.png') center/cover no-repeat;
   height: 400px;
   display: none; /* Optional visual divider on desktop */
 }
