@@ -18,10 +18,11 @@
 }
 
 .quote-text h1 {
-  font-size: 7rem;
+  font-size: 5rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1;
   margin: 0;
+  margin-bottom:2.5%;
   font-family: 'Teko', sans-serif;
 }
 .quote-text{
@@ -37,8 +38,7 @@
 /* Radar-style Button */
 .pulse-button {
   position: relative;
-  width: 180px;
-  height: 180px;
+  padding:5%;
   border-radius: 50%;
   background: radial-gradient(circle, #001f2f 60%, #003e52 100%);
   display: flex;
@@ -46,11 +46,12 @@
   align-items: center;
   justify-content: center;
   margin-left: 10%;
+  transform: translateX(-350px) translateY(50px) !important;
   text-decoration: none;
   overflow: visible;
   margin-top: 30%;
   cursor: pointer;
-  transition: background 0.3s ease;
+  /* transition: background 0.3s ease; */
 }
 
 .pulse-button:hover {

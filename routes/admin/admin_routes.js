@@ -2,6 +2,7 @@ var express = require("express");
 var router = express.Router();
 var path = require("path");
 var {check} = require("express-validator")
+const Job = require("./../../models/jobs.js");
 
 var rootDir = require("./../../util/path.js")
 var adminController = require("./../../controllers/admin/admin_controller.js");
@@ -43,12 +44,21 @@ router.post("/admin/blogger/ai-generate", CheckAuth, aiController.AIGenerateBlog
 router.post("/admin/prospect/add", CheckAuth, prospectController.AddProspect);
 router.get("/admin/prospect/", CheckAuth, prospectController.GetProspectPage);
 router.get("/admin/jobs/", CheckAuth, adminController.GetJobsPage);
-
+router.get("/admin/clients", adminController.GetClientPage);
 router.post("/admin/blogger/ai-generate", CheckAuth, aiController.AIGenerateBlog);
 router.put("/admin/prospect/:id",prospectController.EditProspect);
 router.get("/admin/emailer/", CheckAuth, emailerController.GetEmailerPage);
 router.post("/admin/emailer", upload.single("cover"), CheckAuth, emailerController.AddTemplate);
 router.put("/admin/emailer/:id",  upload.single("cover"),CheckAuth, emailerController.EditTemplate);
+router.get("/admin/jobs/data", async (req, res) => {
+  try {
+    const jobs = await Job.find().sort({ date: 1 });
+    res.json(jobs);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to load jobs" });
+  }
+});
 
 router.post("/admin/emailer/send",CheckAuth, aiController.AIGenerateAndSendEmails);
 
@@ -60,11 +70,54 @@ router.post("/admin/blogger/add", CheckAuth, upload.fields([
 
 router.post("/admin/blogger/delete/:id",CheckAuth,adminController.PostBlog);
 router.post("/admin/jobs/data", adminController.PostJobs);
-router.get("/admin/jobs/data", adminController.GetJobsData);
+router.get("/admin/clients", adminController.GetClientPage);
 router.get("/admin/jobs/data/:id", adminController.GetOneJobData)
 router.put("/admin/jobs/data/:id", adminController.UpdateJobs);
 router.delete("/admin/jobs/data/:id", adminController.DeleteJobs);
 
+// =======================
+// JOB VISIT ROUTES
+// =======================
+
+router.get("/admin/visits/range", adminController.GetVisitsRange);
+
+router.get("/admin/visits/:id", async (req, res) => {
+  try {
+    const visit = await JobVisit.findById(req.params.id).populate("jobId");
+    if (!visit) return res.status(404).json({ message: "Visit not found" });
+    res.json(visit);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+router.get("/admin/visits/by-job/:jobId", async (req, res) => {
+  try {
+    const visits = await JobVisit.find({ jobId: req.params.jobId }).populate("jobId");
+    res.json(visits);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.put("/admin/visits/:id", async (req, res) => {
+  try {
+    const visit = await JobVisit.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(visit);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
+router.delete("/admin/visits/:id", async (req, res) => {
+  try {
+    await JobVisit.findByIdAndDelete(req.params.id);
+    res.json({ message: "Visit deleted" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 
 router.get("/auth/login",authController.GetLoginPage);
 

@@ -63,12 +63,19 @@
   });
 }
 
+async function loadVisits(startDate, endDate) {
+  const res = await fetch(`/admin/visits/range?start=${startDate}&end=${endDate}`);
+  const visits = await res.json();
+  return visits;
+}
+
+
 document.getElementById("jobMode").addEventListener("change", async (e) => {
   const mode = e.target.value;
 
   if (mode === "existing") {
     document.getElementById("existingJobSelector").style.display = "block";
-    await loadExistingJobs();
+    await loadVisits();
   } else {
     document.getElementById("existingJobSelector").style.display = "none";
   }
@@ -202,106 +209,78 @@ document.getElementById("existingJob").addEventListener("change", async (e) => {
 
   // ===== Fetch Jobs and Paint =====
   async function fetchAndRender() {
-  const start = new Date(yearSelect.value, 0, 1);
-  const end = new Date(yearSelect.value, 11, 31, 23, 59, 59);
-  const res = await fetch(`/admin/jobs/data?start=${start.toISOString()}&end=${end.toISOString()}`);
-  const jobs = (await res.json()) || [];
+    const start = new Date(yearSelect.value, 0, 1).toISOString();
+    const end = new Date(yearSelect.value, 11, 31, 23, 59, 59).toISOString();
 
-  // Expand recurring jobs for the year
-  const expanded = [];
-  jobs.forEach((job) => {
-    if (!job.date || !job.time || !job.clientName) return;
-    const baseDate = new Date(job.date);
+    // Load visits
+    const visits = await loadVisits(start, end);
 
-    if (job.recurrence === "Bi-Weekly") {
-      // Repeat every 14 days for the year
-      for (let d = new Date(baseDate); d <= end; d.setDate(d.getDate() + 14)) {
-        expanded.push({ ...job, date: new Date(d) });
-      }
-    } else if (job.recurrence === "Monthly") {
-      // Repeat monthly same day of month
-      for (let d = new Date(baseDate); d <= end; d.setMonth(d.getMonth() + 1)) {
-        expanded.push({ ...job, date: new Date(d) });
-      }
-    } else if (job.recurrence === "Weekly") {
-      // Repeat every 7 days
-      for (let d = new Date(baseDate); d <= end; d.setDate(d.getDate() + 7)) {
-        expanded.push({ ...job, date: new Date(d) });
-      }
-    } else {
-      // One-time
-      expanded.push(job);
-    }
-  });
+    // Build cache the painter uses
+    jobsCache = visits.map(v => ({
+      visitId: v._id,
+      jobId: v.jobId?._id,
+      clientName: v.jobId?.clientName,
+      location: v.jobId?.location,
+      price: v.jobId?.price,
+      recurrence: v.jobId?.recurrence,
+      phone_number: v.jobId?.phone_number,
+      email: v.jobId?.email,
+      notes: v.notes,
+      status: v.status,
+      paid: v.paid,
+      date: v.date,
+      time: v.time
+    }));
 
-  jobsCache = expanded;
-  paintCells();
-}
+    paintCells();
+  }
 
 
   function paintCells() {
 
+    // Clear old badges
+    document.querySelectorAll(".badge").forEach(b => b.remove());
 
-    document.querySelectorAll(".badge").forEach((b) => b.remove());
+    if (!jobsCache.length) return;
 
-    const today = new Date();
-    today.setHours(0,0,0,0);
+    const weekDates = new Set(
+      Array.from({ length: 7 }, (_, i) => toISODate(addDays(currentWeekStart, i)))
+    );
 
-    jobsCache.forEach(async (job) => {
-      const jobDate = new Date(job.date);
-      jobDate.setHours(0,0,0,0);
+    jobsCache.forEach(visit => {
+      const dateISO = toISODate(new Date(visit.date));
+      if (!weekDates.has(dateISO)) return;
 
-      if (job.status === "pending" && jobDate < today) {
-        // Auto fail
-        await fetch(`/admin/jobs/status/${job._id}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: "failed" })
-        });
-        job.status = "failed"; // update local copy
-      }
-    });
-
-    if (!jobsCache.length) return; // Nothing to paint
-
-    const weekDates = new Set(Array.from({ length: 7 }, (_, i) => toISODate(addDays(currentWeekStart, i))));
-
-    jobsCache.forEach((job) => {
-      const dateISO = toISODate(new Date(job.date));
-      if (!weekDates.has(dateISO)) return; // only paint current week
-      const sel = `.cell[data-date="${dateISO}"][data-time="${job.time}"] .cell-inner`;
-      const slot = document.querySelector(sel);
+      const selector = `.cell[data-date="${dateISO}"][data-time="${visit.time}"] .cell-inner`;
+      const slot = document.querySelector(selector);
       if (!slot) return;
 
       const badge = document.createElement("div");
       badge.className = "badge";
-      badge.dataset.jobId = job._id;
-      badge.innerHTML = `<strong>${job.clientName}</strong>`;
+      badge.dataset.visitId = visit.visitId;
+      badge.dataset.jobId = visit.jobId;
+      badge.innerHTML = `<strong>${visit.clientName}</strong>`;
 
-      if (job.status === "completed") {
+      // Status color logic
+      if (visit.status === "completed") {
         badge.style.background = "#3cb371"; // green
-        badge.style.color = "white";
-      } else if (job.status === "failed") {
+      } else if (visit.status === "failed") {
         badge.style.background = "#e63946"; // red
-        badge.style.color = "white";
       } else {
-        badge.style.background = "#1e90ff"; // blue (active)
-        badge.style.color = "white";
+        badge.style.background = "#1e90ff"; // blue
       }
+      badge.style.color = "white";
 
       slot.appendChild(badge);
+      slot.classList.add("cell--active");
 
       badge.addEventListener("click", async (e) => {
-          e.stopPropagation();
-          const jobId = badge.dataset.jobId;
-          await openJobModal(jobId);
+        e.stopPropagation();
+        openVisitModal(visit.visitId);
       });
-
-      if(job != null){
-        slot.classList.add("cell--active");
-      }
     });
   }
+
 
   // ===== Modal Logic =====
   const modal = document.getElementById("jobModal");

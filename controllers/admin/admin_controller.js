@@ -8,6 +8,7 @@ const createDOMPurify = require('dompurify');
 const { JSDOM } = require('jsdom');
 const window = new JSDOM('').window;
 const DOMPurify = createDOMPurify(window);
+const JobVisit = require("../../models/job_visit");
 
 // Clean user HTML
 const Labor = require("./../../data/labor.js");
@@ -94,15 +95,65 @@ const DeleteJobs = async (req, res) => {
   }
 }
 
+
+const GetVisitsRange = async (req, res) => {
+  try {
+  const { start, end } = req.query;
+
+  const visits = await JobVisit.find({
+    date: {
+      $gte: new Date(start),
+      $lte: new Date(end),
+    },
+    // Prevent broken documents from being included
+    date: { $ne: null }
+  }).populate("jobId");
+
+  res.json(visits);
+} catch (err) {
+  console.error("GetVisitsRange error:", err);
+  res.status(500).json({ message: "Server error" });
+}
+};
+
+
 const PostJobs = async (req, res) => {
   try {
     const job = new Job(req.body);
     await job.save();
+    generateVisitsForJob(job);
     res.status(201).json(job);
   } catch (err) {
     res.status(400).json({ message: err.message });
   }
 }
+
+async function generateVisitsForJob(job) {
+  const visits = [];
+  let d = new Date(job.date);
+  const end = new Date(new Date().getFullYear(), 11, 31);
+
+  if (job.recurrence === "Bi-Weekly") {
+      while (d <= end) {
+        visits.push(new JobVisit({ jobId: job._id, date: new Date(d), time: job.time }));
+        d.setDate(d.getDate() + 14);
+      }
+  }
+
+  else if (job.recurrence === "Monthly") {
+      while (d <= end) {
+        visits.push(new JobVisit({ jobId: job._id, date: new Date(d), time: job.time }));
+        d.setMonth(d.getMonth() + 1);
+      }
+  }
+
+  else {
+      visits.push(new JobVisit({ jobId: job._id, date: d, time: job.time }));
+  }
+
+  await JobVisit.insertMany(visits);
+}
+
 
 const GetJobsData = async (req, res) => {
   try {
@@ -117,6 +168,17 @@ const GetJobsPage = async (req, res) => {
   var blogs = await Blog.find({});
   console.log(blogs)
   res.render(path.join(rootDir, "views", "/admin/scheduler.ejs"));
+};
+
+const GetClientPage = async (req, res) => {
+  var blogs = await Blog.find({});
+  console.log(blogs)
+  res.render(path.join(rootDir, "views", "/admin/clients.ejs"));
+};
+
+const GetClientData = async (req, res) => {
+  const jobs = await Job.find();
+  res.json(jobs);
 };
 
 
@@ -342,6 +404,9 @@ module.exports = {
   UpdateJobs,
   GetJobsData,
   MarkJobStatus,
+  GetClientPage,
+  GetClientData,
+  GetVisitsRange,
   PostJobs,
   DeleteJobs,
   GetOneJobData

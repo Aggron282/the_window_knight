@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Window Knight Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href = "/assets/css/admin/dashboard.css"/>
+  <link rel="stylesheet" href = "/assets/css/admin/jobs.css"/>
+  <link rel="stylesheet" href = "/assets/css/admin/clients.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h3>Window Knight Admin</h3>
+    <div class="profile-dropdown">
+      <i class="fas fa-user-circle fa-2x"></i>
+      <div class="profile-dropdown-content">
+        <a href="#">Main Site</a>
+        <a href="#">Change Password</a>
+        <a href="#">Download Data</a>
+        <a href="#">Logout</a>
+      </div>
+    </div>
+  </header>
+  <nav class="toolbar-dashboard">
+    <a href="/admin/emailer"><i class="fas fa-envelope"></i> Emailer</a>
+    <a href="/admin/blogger"><i class="fas fa-pen-nib"></i> Blogger</a>
+    <a href="/admin/jobs"><i class="fas fa-calendar-alt"></i> Scheduler</a>
+    <a href="#"><i class="fas fa-chart-line"></i> Sales</a>
+    <a href="#"><i class="fas fa-file-invoice-dollar"></i> Online Quotes</a>
+    <a href="#"><i class="fas fa-wallet"></i> Finances</a>
+    <a href="#"><i class="fas fa-brain"></i> AI Journal</a>
+    <a href="#"><i class="fas fa-image"></i> Image Uploader</a>
+    <a href="/admin/prospect"><i class="fas fa-plug"></i> Prospects </a>
+  </nav>
+
+
+    <header class="wk-header">
+      <div class="wk-logo-area">
+
+        <div>
+          <div class="wk-logo-text-main">The Window Knight</div>
+          <div class="wk-logo-tagline">Jobs & Revenue Control Panel</div>
+        </div>
+      </div>
+
+      <div class="wk-header-title">
+        <span>Defend your route</span> · Track every job, every month
+      </div>
+
+      <div class="wk-header-chip">
+        Live View &nbsp;•&nbsp; Internal Use Only
+      </div>
+    </header>
+
+    <main>
+      <div class="dashboard-grid">
+
+        <!-- 1) Jobs overview (cards) -->
+        <section class="card">
+          <div class="card-inner">
+            <div class="card-header">
+              <h2>All Jobs</h2>
+              <span class="chip">Per-job income & frequency</span>
+            </div>
+            <p class="card-subtitle">
+              Scroll to see every active job. Use the dropdown to reveal full client details.
+            </p>
+            <div id="jobsList" class="jobs-list"></div>
+          </div>
+        </section>
+
+        <!-- 2) Monthly pie chart + selector -->
+        <section class="card">
+          <div class="card-inner">
+            <div class="card-header">
+              <h2>Monthly Status</h2>
+              <span class="chip">Green = Paid · Yellow = Done / Unpaid · Red = Not Completed</span>
+            </div>
+
+            <div class="form-row" style="margin-bottom:0.4rem;">
+              <div class="form-control">
+                <label for="monthSelect">Month</label>
+                <select id="monthSelect"></select>
+              </div>
+              <div class="form-control">
+                <label for="yearSelectSummary">Year</label>
+                <select id="yearSelectSummary"></select>
+              </div>
+            </div>
+
+            <canvas id="statusPieChart" height="220"></canvas>
+
+            <table id="summaryTable">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Status</th>
+                  <th>Paid?</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="summaryTableBody"></tbody>
+              <tfoot>
+                <tr class="total-row">
+                  <td colspan="3">Gross Total</td>
+                  <td id="grossTotalCell">$0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3) Monthly list -->
+        <section class="card">
+          <div class="card-inner">
+            <div class="card-header">
+              <h2>Monthly Job List</h2>
+              <span class="chip">Same month / year as chart</span>
+            </div>
+            <p class="card-subtitle">
+              Quick scroll of every job for the selected month with status and payment state.
+            </p>
+            <div id="monthlyList"></div>
+          </div>
+        </section>
+
+        <!-- 4) Add / manage jobs -->
+        <section class="card">
+          <div class="card-inner">
+            <div class="card-header">
+              <h2>Manage Jobs</h2>
+              <span class="chip">Create · Edit · Remove</span>
+            </div>
+            <p class="card-subtitle">
+              Add new contracts and keep your schedule & revenue up to date.
+            </p>
+            <button id="addJobBtn" class="btn btn-add">+ Add Job</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="jobModal">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <h3 id="modalTitle">Add Job</h3>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <form id="jobForm">
+          <input type="hidden" name="id" id="jobId" />
+
+          <div class="form-row">
+            <div class="form-control">
+              <label for="clientName">Client Name</label>
+              <input id="clientName" name="clientName" required />
+            </div>
+            <div class="form-control">
+              <label for="location">Location</label>
+              <input id="location" name="location" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-control">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+            <div class="form-control">
+              <label for="time">Time</label>
+              <input type="time" id="time" name="time" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-control">
+              <label for="price">Price ($)</label>
+              <input type="number" step="0.01" id="price" name="price" required />
+            </div>
+            <div class="form-control">
+              <label for="recurrence">Frequency</label>
+              <select id="recurrence" name="recurrence">
+                <option>One-Time</option>
+                <option>Bi-Weekly</option>
+                <option>Monthly</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-control">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label for="paid">Paid?</label>
+              <select id="paid" name="paid">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-control">
+              <label for="email">Email</label>
+              <input id="email" name="email" />
+            </div>
+            <div class="form-control">
+              <label for="phone_number">Phone</label>
+              <input id="phone_number" name="phone_number" />
+            </div>
+          </div>
+
+          <div class="form-control">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="2"></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <div>
+              <button type="submit" id="submitBtn" class="btn btn-add">Save Job</button>
+              <button type="button" id="deleteBtn" class="btn btn-delete">Delete</button>
+            </div>
+            <div>
+              <button type="button" id="markPaidBtn" class="btn btn-small btn-outline">
+                Toggle Paid
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src = "/assets/js/admin/clients.js"> </script>
+
+</body>
+
+</html>
