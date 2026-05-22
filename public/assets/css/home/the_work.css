@@ -4,7 +4,6 @@
   position: relative;
   padding:0px;
   padding-right:0px;
-
   color:white;
   transform:translateY(-100px);
 }
@@ -48,7 +47,7 @@ canvas{
   border-radius: 2px;
   box-shadow: 0px 0px 40px rgba(0,0,0,.5);
   grid-template-columns: 34% 62%;
-  background:linear-gradient(to right bottom ,rgba(75, 25, 64,.8),rgba(75, 25, 64,.7),rgba(75, 25, 64,.5),rgba(75, 25, 64,.7),rgba(75, 25, 64,.8),rgba(66,57,101,.9)),url("./../../images/knight_clean--1.png") no-repeat center center;
+  background:linear-gradient(to right bottom ,rgba(75, 25, 64,.8),rgba(75, 25, 64,.7),rgba(75, 25, 64,.5),rgba(75, 25, 64,.7),rgba(75, 25, 64,.8),rgba(66,57,101,.9)),url("./../../images/commercial_tempe_window_cleaning.jpeg") no-repeat center center;
   background-position: top right;
   grid-gap:40px;
   padding-bottom:40px;

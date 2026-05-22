@@ -6,10 +6,31 @@ const labelText = document.getElementById('beforelabel');
 const ctx = canvas.getContext('2d');
 let cleaned = false;
 
+const beforeImageFiles = [
+  "window_cleaning_peoria_before",
+  "before_scottsdale",
+  "before_scottsdale_4",
+  "before_scottsdale_3",
+  "before_scottsdale_2",
+  "before_tempe",
+  "before_phoenix",
+  "before_5_chandler"
+];
+
+const afterImageFiles = [
+  "window_cleaning_peoria_after",
+  "after_3_window_cleaning_tempe",
+  "after_7_window_cleaning_phoenix",
+  "after_6_window_cleaning_peoria",
+  "after_4_window_cleaning_scottsdale",
+  "after_2_window_cleaning_scottsdale",
+  "after_8_window_cleaning_phoenix",
+  "after_5_window_cleaning_tempe"
+];
 // Load images dynamically from ./assets/images/before_1.png, before_2.png, etc.
 const beforeImgs = Array.from(document.querySelectorAll('.img-tile:not(.glow-box)'));
-const afterImgs = beforeImgs.map((_, i) => `./assets/images/after_${i + 1}.png`);
-const beforeSrcs = beforeImgs.map((_, i) => `./assets/images/before_${i + 1}.png`);
+const afterImgs = beforeImgs.map((_, i) => `./assets/images/${afterImageFiles[i]}.png`);
+const beforeSrcs = beforeImgs.map((_, i) => `./assets/images/${beforeImageFiles[i]}.png`);
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -28,7 +49,7 @@ function loadImage(src) {
 }
 
 async function animateClean() {
-  const sparkleImg = await loadImage('./assets/images/sparkle.png');
+  const sparkleImg = await loadImage('./assets/images/sparkle_effect.png');
 
   const particles = [];
   for (let i = 0; i < 20; i++) {
@@ -87,7 +108,7 @@ async function animateClean() {
 }
 
 async function animateDirty() {
-  const smokeImg = await loadImage('./assets/images/smoke.png');
+  const smokeImg = await loadImage('./assets/images/smoke_effect.png');
 
   const particles = [];
   for (let i = 0; i < 35; i++) {

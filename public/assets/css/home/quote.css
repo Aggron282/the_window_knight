@@ -1,6 +1,6 @@
 /* Quote Section */
 .quote-section {
-  background: url('/assets/images/pricing2.png') no-repeat center center;
+  background: url('/assets/images/night_window_cleaning_scottsdale.png') no-repeat center center;
   background-size: cover;
   padding: 5vh 5vw;
   min-height: 90vh;
@@ -25,9 +25,11 @@
   margin-bottom:2.5%;
   font-family: 'Teko', sans-serif;
 }
+
 .quote-text{
   width:60%;
 }
+
 .quote-text p {
   font-size: 2rem;
   color: #cfdfe9;

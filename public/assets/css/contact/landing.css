@@ -9,7 +9,7 @@
   overflow: hidden;
   position: relative;
   background: linear-gradient(to right bottom, rgba(0, 20, 30, 1), rgba(0, 35, 50, .75), rgba(0, 50, 70, .5)),
-              url('./../../images/photo_6.png') no-repeat center center / cover;
+              url('./../../images/window_cleaning_large_pane_scottsdale.png') no-repeat center center / cover;
   animation: squeegeeEffect 3s ease-out forwards;
 }
 
