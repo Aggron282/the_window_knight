@@ -24,6 +24,13 @@ router.get("/schedule",userController.GetSchedulePage);
 // Get Contact Page
 router.get("/contact_us",userController.GetContactUsPage);
 
+router.get("/window-cleaning/scottsdale",userController.GetPlacesPage);
+router.get("/window-cleaning/gilbert",userController.GetGilbertPage);
+router.get("/window-cleaning/chandler",userController.GetChandlerPage);
+router.get("/window-cleaning/tempe",userController.GetTempePage);
+router.get("/window-cleaning/phoenix",userController.GetPhoenixPage);
+router.get("/window-cleaning/mesa",userController.GetMesaPage);
+
 // User Posts to Admin
 router.post("/admin/subscribe",check("email").isEmail().normalizeEmail(),userToOwnerController.Subscribe)
 router.get("/blogs",userController.GetBlogPage);

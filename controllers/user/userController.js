@@ -55,6 +55,71 @@ const GetAboutUsPage = (req,res,next) => {
 
 }
 
+const GetPlacesPage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+      data.citySlug = "scottsdale";
+
+      res.render(path.join(rootDir,"views","/user/places.ejs"),data);
+
+}
+
+const GetMesaPage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+      data.citySlug = "mesa";
+
+      res.render(path.join(rootDir,"views","/user/places.ejs"),data);
+
+}
+
+const GetChandlerPage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+      data.citySlug = "chandler";
+
+      res.render(path.join(rootDir,"views","/user/places.ejs"),data);
+
+}
+
+
+
+const GetTempePage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+      data.citySlug = "tempe";
+
+      res.render(path.join(rootDir,"views","/user/places.ejs"),data);
+
+}
+
+
+const GetPhoenixPage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+      data.citySlug = "phoenix";
+      res.render(path.join(rootDir,"views","/user/places.ejs"),data);
+
+}
+
+
+const GetNorthScottsdalePage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+      data.citySlug = "north scottsdale";
+      res.render(path.join(rootDir,"views","/user/places.ejs"),data);
+
+}
+
+
+const GetGilbertPage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+      data.citySlug = "gilbert";
+      res.render(path.join(rootDir,"views","/user/places.ejs"),data);
+
+}
+
 const GetQuoterPage = (req,res,next) => {
 
     var data = returnData("Window Cleaning Quoter","/quoter",1,"about.css",req);
@@ -134,3 +199,10 @@ exports.GetScheduleData = GetScheduleData;
 exports.GetHomePage = GetHomePage;
 exports.GetContactUsPage = GetContactUsPage;
 exports.GetQuoterPage = GetQuoterPage;
+exports.GetPlacesPage = GetPlacesPage;
+exports.GetPhoenixPage = GetPhoenixPage;
+exports.GetNorthScottsdalePage = GetNorthScottsdalePage;
+exports.GetTempePage = GetTempePage;
+exports.GetChandlerPage = GetChandlerPage;
+exports.GetMesaPage = GetMesaPage;
+exports.GetGilbertPage = GetGilbertPage;

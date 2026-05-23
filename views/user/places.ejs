@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get a Quote | The Window Knight</title>
+
+  <meta name="description" content="The Window Knight provides professional window cleaning in Phoenix, AZ. Affordable, reliable, and streak-free service for homes and businesses across Scottsdale and the Valley." />
+  <meta name="keywords" content="window cleaning Phoenix, residential window cleaning Arizona, commercial window washing, streak-free windows Scottsdale, The Window Knight AZ" />
+  <meta name="author" content="The Window Knight, Phoenix AZ" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#002332" />
+
+  <title>Professional Window Cleaning in Phoenix | The Window Knight</title>
+
+  <link rel="icon" type="image/png" href="./assets/images/window_knight_logo.png" />
+  <link rel="icon" type="image/x-icon" href="./assets/images/window_knight_logo.png" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Lato:wght@300;400;700&family=Teko:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/components/header.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <link rel="stylesheet" type="text/css" href="./assets/css/util/animations.css" />
+
+  <link rel="stylesheet" type="text/css" href="/assets/css/util/icon-font.css" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/util/positions.css" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/util/text.css" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/util/util.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <link href='./assets/css/quoter.css' rel="stylesheet" type="text/css">
+  <link rel="stylesheet" type="text/css" href="/assets/css/navbar.css" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/footer.css" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/home/home.css" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/places.css" />
+
+
+
+</head>
+<body>
+<%
+const cityPages = {
+
+    scottsdale: {
+      city: "Scottsdale",
+
+      eyebrow: "Scottsdale, Arizona",
+
+      coverImage:"/assets/images/what_we_do_5_paradise_valley.webp",
+
+      h1: "Professional Window Cleaning in Scottsdale",
+
+      heroText:
+      "The Window Knight provides premium window cleaning services throughout Scottsdale for homes, storefronts, restaurants, offices, and luxury properties. From Old Town Scottsdale to Grayhawk and McCormick Ranch, we help businesses and homeowners keep their windows crystal-clear, streak-free, and professionally maintained year-round.",
+
+      trustLocal: "Scottsdale Owned & Operated",
+
+      servicesTitle:
+      "Window Cleaning Services in Scottsdale",
+
+      faqCost:
+      "Window cleaning pricing in Scottsdale depends on pane count, accessibility, screens, buildup, and whether you need interior, exterior, or full detailing service.",
+
+      faqFrequency:
+      "Most Scottsdale homes and businesses benefit from monthly or bi-weekly cleanings due to desert dust, monsoon residue, pollen, and Arizona hard water buildup.",
+
+      faqAreas:
+      "We service Old Town Scottsdale, North Scottsdale, McCormick Ranch, Grayhawk, Gainey Ranch, Paradise Valley, Arcadia, and surrounding areas.",
+
+      title:
+      "Featured Projects in Scottsdale",
+
+      quoteTitle:
+      "Get Your Free Scottsdale Quote",
+
+      center: {
+        lat: 33.4942,
+        lng: -111.9261
+      },
+
+      radius: 18000,
+
+      areas: [
+        "North Scottsdale",
+        "Old Town Scottsdale",
+        "McCormick Ranch",
+        "Grayhawk",
+        "Paradise Valley",
+        "Arcadia",
+        "Phoenix",
+        "Tempe",
+        "And More"
+      ],
+
+      clients: [
+        {
+          name: "Pita Jungle Scottsdale",
+          type: "Restaurant",
+          area: "Old Town Scottsdale",
+          url: "/projects/pita-jungle-scottsdale",
+          img: "/assets/images/places/scottsdale/pitajungle/photos/pita-jungle-window-cleaning-scottsdale-1.webp"
+        },
+
+        {
+          name: "Chipotle Scottsdale",
+          type: "Storefront",
+          area: "Scottsdale",
+          url: "/projects/chipotle-scottsdale",
+          img: "/assets/images/places/scottsdale/chipotle/photos/chipotle-window-cleaning-scottsdale-2.webp"
+        },
+
+        {
+          name: "Blu Mansion",
+          type: "Residential",
+          area: "Scottsdale",
+          url: "/projects/north-scottsdale-office",
+          img: "/assets/images/places/scottsdale/residential_1/photos/blu-house-window-cleaning-scottsdale-1.webp"
+        }
+      ],
+
+      beforeAfter: [
+        {
+          title: "Chiptole Scottsdale & Shea",
+          text: "Hard water stains removed.",
+          after: "/assets/images/places/scottsdale/chipotle/before_after/chipotle-window-cleaning-scottsdale-after-1.webp",
+          before: "/assets/images/places/scottsdale/chipotle/before_after/chipotle-window-cleaning-scottsdale-before-1.webp"
+        },
+
+        {
+          title: "Blu House - Pressure Washing",
+          text: "Built-up grime completely removed.",
+          after: "/assets/images/places/scottsdale/residential_1/before_after/blu-house-pressure-washing-scottsdale-after-2.webp",
+          before: "/assets/images/places/scottsdale/residential_1/before_after/blu-house-pressure-washing-scottsdale-before-3.webp"
+        },
+
+        {
+          title: "Blu House - Ceramic Tile Cleaning",
+          text: "Clearer views and brighter tiles.",
+          after: "/assets/images/places/scottsdale/residential_1/before_after/blu-house-window-cleaning-scottsdale-after-3.webp",
+          before: "/assets/images/places/scottsdale/residential_1/before_after/blu-house-window-cleaning-scottsdale-before-3.webp"
+        }
+      ]
+    },
+
+
+
+    "north-scottsdale": {
+      city: "North Scottsdale",
+      coverImage:"/assets/images/what_we_do_5_paradise_valley.webp",
+
+      eyebrow: "North Scottsdale, Arizona",
+
+      h1:
+      "Luxury Window Cleaning in North Scottsdale",
+
+      heroText:
+      "The Window Knight specializes in luxury residential and commercial window cleaning across North Scottsdale. From DC Ranch and Troon to Grayhawk and Pinnacle Peak, we help maintain spotless glass, patio views, and upscale curb appeal for Arizona properties.",
+
+      trustLocal:
+      "North Scottsdale Service",
+
+      servicesTitle:
+      "Luxury Window Cleaning Services in North Scottsdale",
+
+      faqCost:
+      "Pricing in North Scottsdale depends on home size, glass accessibility, hard water buildup, screens, and whether the service is interior, exterior, or both.",
+
+      faqFrequency:
+      "Because of desert dust, wind, and hard water exposure, many North Scottsdale homeowners schedule monthly or quarterly maintenance cleanings.",
+
+      faqAreas:
+      "We service Grayhawk, DC Ranch, Troon, Pinnacle Peak, McDowell Mountain Ranch, and surrounding North Scottsdale communities.",
+
+      title:
+      "Featured Projects in North Scottsdale",
+
+      quoteTitle:
+      "Get Your Free North Scottsdale Quote",
+
+      center: {
+        lat: 33.6984,
+        lng: -111.9245
+      },
+
+      radius: 18000,
+
+      areas: [
+        "Grayhawk",
+        "DC Ranch",
+        "Troon",
+        "Pinnacle Peak",
+        "McDowell Mountain Ranch",
+        "And More"
+      ],
+
+      clients: [
+        {
+          name: "Grayhawk Residential",
+          type: "Residential",
+          area: "Grayhawk",
+          url: "/projects/grayhawk-residential",
+          img: "/images/projects/home-1.jpg"
+        },
+
+        {
+          name: "DC Ranch Patio Glass",
+          type: "Residential",
+          area: "DC Ranch",
+          url: "/projects/dc-ranch-patio",
+          img: "/images/projects/patio.jpg"
+        },
+
+        {
+          name: "North Scottsdale Office",
+          type: "Commercial",
+          area: "Pinnacle Peak",
+          url: "/projects/pinnacle-office",
+          img: "/images/projects/office-building.jpg"
+        }
+      ],
+
+      beforeAfter: [
+        {
+          title: "North Scottsdale Home",
+          text: "Hard water removed from luxury windows.",
+          before: "/images/before-after/north-scottsdale/home-before.jpg",
+          after: "/images/before-after/north-scottsdale/home-after.jpg"
+        },
+
+        {
+          title: "DC Ranch Glass",
+          text: "Crystal-clear outdoor views restored.",
+          before: "/images/before-after/north-scottsdale/patio-before.jpg",
+          after: "/images/before-after/north-scottsdale/patio-after.jpg"
+        }
+      ]
+    },
+
+
+
+    gilbert: {
+      city: "Gilbert",
+      coverImage:"/assets/images/what_we_do_5_paradise_valley.webp",
+
+      eyebrow: "Gilbert, Arizona",
+
+      h1:
+      "Professional Window Cleaning in Gilbert",
+
+      heroText:
+      "The Window Knight provides residential and commercial window cleaning throughout Gilbert. From Power Ranch and Agritopia to Downtown Gilbert, we help homeowners and businesses maintain brighter, cleaner, and streak-free windows year-round.",
+
+      trustLocal:
+      "Gilbert Area Service",
+
+      servicesTitle:
+      "Window Cleaning Services in Gilbert",
+
+      faqCost:
+      "Window cleaning costs in Gilbert depend on the number of panes, accessibility, hard water buildup, screens, and service frequency.",
+
+      faqFrequency:
+      "Many Gilbert homes benefit from monthly or quarterly cleanings because Arizona dust and irrigation water can quickly leave buildup on glass.",
+
+      faqAreas:
+      "We service Downtown Gilbert, Agritopia, Power Ranch, Val Vista, Higley, Mesa, Chandler, and nearby areas.",
+
+      title:
+      "Featured Projects in Gilbert",
+
+      quoteTitle:
+      "Get Your Free Gilbert Quote",
+
+      center: {
+        lat: 33.3528,
+        lng: -111.7890
+      },
+
+      radius: 17000,
+
+      areas: [
+        "Downtown Gilbert",
+        "Power Ranch",
+        "Agritopia",
+        "Val Vista",
+        "Mesa",
+        "Chandler",
+        "And More"
+      ],
+
+      clients: [
+        {
+          name: "Downtown Gilbert Storefront",
+          type: "Commercial",
+          area: "Downtown Gilbert",
+          url: "/projects/downtown-gilbert-storefront",
+          img: "/images/projects/storefront.jpg"
+        },
+
+        {
+          name: "Power Ranch Home",
+          type: "Residential",
+          area: "Power Ranch",
+          url: "/projects/power-ranch-home",
+          img: "/images/projects/home-1.jpg"
+        }
+      ],
+
+      beforeAfter: [
+        {
+          title: "Gilbert Patio Glass",
+          text: "Hard water buildup fully removed.",
+          before: "/images/before-after/gilbert/patio-before.jpg",
+          after: "/images/before-after/gilbert/patio-after.jpg"
+        },
+
+        {
+          title: "Downtown Gilbert Storefront",
+          text: "Professional storefront restored.",
+          before: "/images/before-after/gilbert/store-before.jpg",
+          after: "/images/before-after/gilbert/store-after.jpg"
+        }
+      ]
+    },
+
+
+
+    "downtown-phoenix": {
+      city: "Downtown Phoenix",
+      coverImage:"/assets/images/what_we_do_5_paradise_valley.webp",
+
+      eyebrow: "Downtown Phoenix, Arizona",
+
+      h1:
+      "Commercial Window Cleaning in Downtown Phoenix",
+
+      heroText:
+      "The Window Knight provides professional storefront and commercial window cleaning throughout Downtown Phoenix. We help restaurants, offices, retail locations, and businesses maintain a clean, polished appearance that stands out in high-traffic urban areas.",
+
+      trustLocal:
+      "Downtown Phoenix Service",
+
+      servicesTitle:
+      "Commercial Window Cleaning Services in Downtown Phoenix",
+
+      faqCost:
+      "Pricing for Downtown Phoenix window cleaning depends on building size, glass accessibility, frequency, and whether the property requires storefront or commercial detailing.",
+
+      faqFrequency:
+      "Most Downtown Phoenix businesses schedule weekly, bi-weekly, or monthly cleanings to maintain a professional appearance and prevent heavy dust buildup.",
+
+      faqAreas:
+      "We service Roosevelt Row, Midtown Phoenix, Central Phoenix, Biltmore, Arcadia, and surrounding commercial areas.",
+
+      title:
+      "Featured Projects in Downtown Phoenix",
+
+      quoteTitle:
+      "Get Your Free Downtown Phoenix Quote",
+
+      center: {
+        lat: 33.4484,
+        lng: -112.0738
+      },
+
+      radius: 12000,
+
+      areas: [
+        "Roosevelt Row",
+        "Central Phoenix",
+        "Biltmore",
+        "Arcadia",
+        "Midtown Phoenix",
+        "And More"
+      ],
+
+      clients: [
+        {
+          name: "Downtown Phoenix Office",
+          type: "Commercial",
+          area: "Downtown Phoenix",
+          url: "/projects/downtown-phoenix-office",
+          img: "/images/projects/office-building.jpg"
+        },
+
+        {
+          name: "Phoenix Restaurant Glass",
+          type: "Restaurant",
+          area: "Downtown Phoenix",
+          url: "/projects/phoenix-restaurant-glass",
+          img: "/images/projects/restaurant.jpg"
+        }
+      ],
+
+      beforeAfter: [
+        {
+          title: "Downtown Storefront",
+          text: "Dust and grime completely removed.",
+          before: "/images/before-after/downtown-phoenix/store-before.jpg",
+          after: "/images/before-after/downtown-phoenix/store-after.jpg"
+        },
+
+        {
+          title: "Commercial Office Glass",
+          text: "Professional shine restored.",
+          before: "/images/before-after/downtown-phoenix/office-before.jpg",
+          after: "/images/before-after/downtown-phoenix/office-after.jpg"
+        }
+      ]
+    },
+    tempe: {
+  city: "Tempe",
+  coverImage:"/assets/images/what_we_do_5_paradise_valley.webp",
+
+  eyebrow: "Tempe, Arizona",
+
+  h1:
+  "Professional Window Cleaning in Tempe",
+
+  heroText:
+  "The Window Knight delivers professional window cleaning services across Tempe for restaurants, storefronts, offices, apartments, and residential homes. From the ASU area to South Tempe, we help properties maintain spotless glass and stronger curb appeal.",
+
+  trustLocal:
+  "Tempe Area Service",
+
+  servicesTitle:
+  "Window Cleaning Services in Tempe",
+
+  faqCost:
+  "Tempe window cleaning pricing depends on pane count, accessibility, buildup, screens, and whether you need interior or exterior service.",
+
+  faqFrequency:
+  "Many Tempe businesses and homes benefit from recurring cleanings due to Arizona dust, monsoon storms, and high traffic around ASU and Downtown Tempe.",
+
+  faqAreas:
+  "We service Downtown Tempe, the ASU area, South Tempe, Tempe Marketplace, Mesa, Scottsdale, and nearby areas.",
+
+  title:
+  "Featured Projects in Tempe",
+
+  quoteTitle:
+  "Get Your Free Tempe Quote",
+
+  center: {
+    lat: 33.4255,
+    lng: -111.9400
+  },
+
+  radius: 16000,
+
+  areas: [
+    "Downtown Tempe",
+    "ASU Area",
+    "South Tempe",
+    "Mesa",
+    "Scottsdale",
+    "Phoenix",
+    "And More"
+  ],
+
+  clients: [
+    {
+      name: "ASU Area Business",
+      type: "Commercial",
+      area: "ASU Area",
+      url: "/projects/asu-area-business",
+      img: "/images/projects/commercial.jpg"
+    },
+
+    {
+      name: "Tempe Storefront",
+      type: "Storefront",
+      area: "Tempe",
+      url: "/projects/tempe-storefront",
+      img: "/images/projects/storefront.jpg"
+    }
+  ],
+
+  beforeAfter: [
+    {
+      title: "ASU Area Business",
+      text: "Clearer storefront visibility restored.",
+      before: "/images/before-after/tempe/asu-before.jpg",
+      after: "/images/before-after/tempe/asu-after.jpg"
+    },
+
+    {
+      title: "Tempe Restaurant Windows",
+      text: "Clean glass for a stronger first impression.",
+      before: "/images/before-after/tempe/restaurant-before.jpg",
+      after: "/images/before-after/tempe/restaurant-after.jpg"
+    }
+  ]
+},
+
+
+
+mesa: {
+  city: "Mesa",
+  coverImage:"/assets/images/what_we_do_5_paradise_valley.webp",
+
+  eyebrow: "Mesa, Arizona",
+
+  h1:
+  "Professional Window Cleaning in Mesa",
+
+  heroText:
+  "The Window Knight provides professional window cleaning throughout Mesa for homes, restaurants, storefronts, and commercial properties. We help Mesa properties stay cleaner, brighter, and free from Arizona hard water stains.",
+
+  trustLocal:
+  "Mesa Area Service",
+
+  servicesTitle:
+  "Window Cleaning Services in Mesa",
+
+  faqCost:
+  "Mesa window cleaning pricing depends on pane count, property size, accessibility, screens, and buildup on the glass.",
+
+  faqFrequency:
+  "Mesa homes and businesses often require recurring cleanings due to desert dust, hard water exposure, and monsoon residue.",
+
+  faqAreas:
+  "We service Eastmark, Las Sendas, Red Mountain, Downtown Mesa, Gilbert, Tempe, and nearby areas.",
+
+  title:
+  "Featured Projects in Mesa",
+
+  quoteTitle:
+  "Get Your Free Mesa Quote",
+
+  center: {
+    lat: 33.4152,
+    lng: -111.8315
+  },
+
+  radius: 19000,
+
+  areas: [
+    "Eastmark",
+    "Las Sendas",
+    "Red Mountain",
+    "Downtown Mesa",
+    "Gilbert",
+    "Tempe",
+    "And More"
+  ],
+
+  clients: [
+    {
+      name: "Mesa Restaurant",
+      type: "Restaurant",
+      area: "Mesa",
+      url: "/projects/mesa-restaurant",
+      img: "/images/projects/restaurant.jpg"
+    },
+
+    {
+      name: "Eastmark Residential",
+      type: "Residential",
+      area: "Eastmark",
+      url: "/projects/eastmark-residential",
+      img: "/images/projects/home-1.jpg"
+    }
+  ],
+
+  beforeAfter: [
+    {
+      title: "Mesa Residential",
+      text: "Dust and buildup completely removed.",
+      before: "/images/before-after/mesa/home-before.jpg",
+      after: "/images/before-after/mesa/home-after.jpg"
+    },
+
+    {
+      title: "Mesa Storefront",
+      text: "Professional storefront restored.",
+      before: "/images/before-after/mesa/store-before.jpg",
+      after: "/images/before-after/mesa/store-after.jpg"
+    }
+  ]
+},
+
+
+
+chandler: {
+  city: "Chandler",
+  coverImage:"/assets/images/what_we_do_5_paradise_valley.webp",
+
+  eyebrow: "Chandler, Arizona",
+
+  h1:
+  "Professional Window Cleaning in Chandler",
+
+  heroText:
+  "The Window Knight provides reliable residential and commercial window cleaning throughout Chandler. From Ocotillo to Downtown Chandler, we help businesses and homeowners maintain clean, streak-free windows and brighter spaces.",
+
+  trustLocal:
+  "Chandler Area Service",
+
+  servicesTitle:
+  "Window Cleaning Services in Chandler",
+
+  faqCost:
+  "Pricing depends on the number of panes, window accessibility, hard water buildup, screens, and whether the cleaning is interior, exterior, or both.",
+
+  faqFrequency:
+  "Most Chandler homes and businesses benefit from recurring maintenance because desert dust and irrigation water can quickly leave visible buildup.",
+
+  faqAreas:
+  "We service Ocotillo, Downtown Chandler, Sun Lakes, South Chandler, Gilbert, Mesa, and surrounding areas.",
+
+  title:
+  "Featured Projects in Chandler",
+
+  quoteTitle:
+  "Get Your Free Chandler Quote",
+
+  center: {
+    lat: 33.3062,
+    lng: -111.8413
+  },
+
+  radius: 17000,
+
+  areas: [
+    "Ocotillo",
+    "Downtown Chandler",
+    "Sun Lakes",
+    "Gilbert",
+    "Mesa",
+    "And More"
+  ],
+
+  clients: [
+    {
+      name: "Downtown Chandler Business",
+      type: "Commercial",
+      area: "Downtown Chandler",
+      url: "/projects/downtown-chandler-business",
+      img: "/images/projects/commercial.jpg"
+    },
+
+    {
+      name: "Chandler Residential",
+      type: "Residential",
+      area: "Chandler",
+      url: "/projects/chandler-residential",
+      img: "/images/projects/home-1.jpg"
+    }
+  ],
+
+  beforeAfter: [
+    {
+      title: "Ocotillo Residential",
+      text: "Patio glass fully restored.",
+      before: "/images/before-after/chandler/patio-before.jpg",
+      after: "/images/before-after/chandler/patio-after.jpg"
+    },
+
+    {
+      title: "Downtown Chandler Storefront",
+      text: "Dust and fingerprints removed.",
+      before: "/images/before-after/chandler/store-before.jpg",
+      after: "/images/before-after/chandler/store-after.jpg"
+    }
+  ]
+},
+
+
+
+ahwatukee: {
+  city: "Ahwatukee",
+  coverImage:"/assets/images/what_we_do_5_paradise_valley.webp",
+
+  eyebrow: "Ahwatukee, Arizona",
+
+  h1:
+  "Professional Window Cleaning in Ahwatukee",
+
+  heroText:
+  "The Window Knight provides premium residential and commercial window cleaning services throughout Ahwatukee. We help homes, storefronts, restaurants, and businesses maintain spotless windows and cleaner curb appeal in the desert climate.",
+
+  trustLocal:
+  "Ahwatukee Area Service",
+
+  servicesTitle:
+  "Window Cleaning Services in Ahwatukee",
+
+  faqCost:
+  "Ahwatukee window cleaning pricing depends on pane count, accessibility, buildup, hard water stains, and whether the service includes interior or exterior detailing.",
+
+  faqFrequency:
+  "Most Ahwatukee homes benefit from recurring cleanings due to Arizona dust, irrigation stains, and desert wind buildup.",
+
+  faqAreas:
+  "We service Ahwatukee Foothills, Mountain Park Ranch, South Phoenix, Chandler, Tempe, and nearby communities.",
+
+  title:
+  "Featured Projects in Ahwatukee",
+
+  quoteTitle:
+  "Get Your Free Ahwatukee Quote",
+
+  center: {
+    lat: 33.3056,
+    lng: -112.0082
+  },
+
+  radius: 16000,
+
+  areas: [
+    "Ahwatukee Foothills",
+    "Mountain Park Ranch",
+    "South Phoenix",
+    "Tempe",
+    "Chandler",
+    "And More"
+  ],
+
+  clients: [
+    {
+      name: "Ahwatukee Residential",
+      type: "Residential",
+      area: "Ahwatukee",
+      url: "/projects/ahwatukee-residential",
+      img: "/images/projects/home-1.jpg"
+    },
+
+    {
+      name: "Ahwatukee Storefront",
+      type: "Commercial",
+      area: "Ahwatukee",
+      url: "/projects/ahwatukee-storefront",
+      img: "/images/projects/storefront.jpg"
+    }
+  ],
+
+  beforeAfter: [
+    {
+      title: "Ahwatukee Patio Glass",
+      text: "Hard water stains completely removed.",
+      before: "/images/before-after/ahwatukee/patio-before.jpg",
+      after: "/images/before-after/ahwatukee/patio-after.jpg"
+    },
+
+    {
+      title: "Ahwatukee Storefront",
+      text: "Professional storefront shine restored.",
+      before: "/images/before-after/ahwatukee/store-before.jpg",
+      after: "/images/before-after/ahwatukee/store-after.jpg"
+    }
+  ]
+  },
+
+  }
+
+
+
+
+const selectedCity =
+typeof citySlug !== "undefined"
+? citySlug
+: "scottsdale";
+
+const page =
+cityPages[selectedCity]
+|| cityPages['downtown-phoenix'];
+
+const heroImage = page.coverImage;
+
+%>
+<%- include("./layout/navbar.ejs") %>
+
+<section class="city-page">
+  <!-- LANDING / HERO -->
+  <section class="city-hero"
+  style="
+    background-image:
+      linear-gradient(
+        to right bottom,
+        rgba(0, 20, 30, 1),
+        rgba(0, 35, 50, 0.75),
+        rgba(0, 50, 70, 0.5)
+      ),
+      url('<%= heroImage %>');
+
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  "
+  >
+    <div class="city-hero-overlay"></div>
+
+    <div class="city-hero-content">
+
+      <div class="city-hero-text">
+
+        <p class="city-eyebrow">
+          <%= page.eyebrow %>
+        </p>
+
+        <h1>
+          <%= page.h1 %>
+        </h1>
+
+        <p>
+          <%= page.heroText %>
+        </p>
+
+        <div class="city-hero-buttons">
+
+          <a
+            href="/quote"
+            class="city-btn primary"
+          >
+            Get Free Quote →
+          </a>
+
+          <a
+            href="tel:14808220511"
+            class="city-btn outline"
+          >
+            Call (480) 822-0511
+          </a>
+
+        </div>
+
+      </div>
+      <div
+        class="city-hero-image"
+
+      >
+
+        <img
+          src="/assets/images/arizona_the_window_knight.png"
+          alt="<%= page.h1 %>"
+        >
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- TRUST BAR -->
+  <section class="city-trust">
+
+    <div>
+      <strong><h4 style="font-size:30px">☆</h4> 5-Star Rated</strong>
+      <span>On Google</span>
+    </div>
+
+    <div>
+      <strong><h4 style="font-size:30px">🛡</h4> Fully Insured</strong>
+      <span>Peace of mind</span>
+    </div>
+
+    <div>
+      <strong><h4 style="font-size:30px">🏢</h4> Local & Reliable</strong>
+      <span><%= page.trustLocal %></span>
+    </div>
+
+    <div>
+      <strong><h4 style="font-size:30px">✓</h4> 100% Satisfaction</strong>
+      <span>Guaranteed</span>
+    </div>
+
+  </section>
+
+
+
+  <!-- SERVICES -->
+  <!-- <section class="city-services">
+
+    <h2>
+      <%= page.servicesTitle %>
+    </h2>
+
+    <div class="service-grid">
+
+      <article>
+        <h3>
+          Residential
+          <br>
+          Window Cleaning
+        </h3>
+
+        <p>
+          Streak-free windows for homes of all sizes.
+        </p>
+
+        <a href="/window-cleaning/<%= selectedCity %>/residential">
+          Learn More →
+        </a>
+      </article>
+
+
+
+      <article>
+        <h3>
+          Commercial
+          <br>
+          Window Cleaning
+        </h3>
+
+        <p>
+          Keep your business looking its best.
+        </p>
+
+        <a href="/window-cleaning/<%= selectedCity %>/commercial">
+          Learn More →
+        </a>
+      </article>
+
+
+
+      <article>
+        <h3>
+          Restaurant & Storefront
+          <br>
+          Cleaning
+        </h3>
+
+        <p>
+          Clean glass that creates a great first impression.
+        </p>
+
+        <a href="/window-cleaning/<%= selectedCity %>/storefront">
+          Learn More →
+        </a>
+      </article>
+
+
+
+      <article>
+        <h3>
+          High-Rise & Multi-Level
+          <br>
+          Cleaning
+        </h3>
+
+        <p>
+          Safe, professional, and equipped for height.
+        </p>
+
+        <a href="/window-cleaning/<%= selectedCity %>/high-windows">
+          Learn More →
+        </a>
+      </article>
+
+
+
+      <article>
+        <h3>
+          Patio & Screen
+          <br>
+          Cleaning
+        </h3>
+
+        <p>
+          Enjoy a clearer view outdoors.
+        </p>
+
+        <a href="/window-cleaning/<%= selectedCity %>/patio-screen">
+          Learn More →
+        </a>
+      </article>
+
+
+
+      <article>
+        <h3>
+          Pressure
+          <br>
+          Washing
+        </h3>
+
+        <p>
+          Remove dirt, grime, and buildup.
+        </p>
+
+        <a href="/pressure-washing/<%= selectedCity %>">
+          Learn More →
+        </a>
+      </article>
+
+    </div>
+
+  </section> -->
+
+
+
+  <!-- CLIENTS -->
+  <section class="city-projects-section">
+
+    <div class="section-header">
+
+      <span></span>
+
+      <h2>
+        <%= page.title %>
+      </h2>
+
+      <!-- <a href="/projects">
+        View All Projects →
+      </a> -->
+
+    </div>
+
+
+
+    <div class="client-scroll">
+
+      <% page.clients.forEach(client => { %>
+
+        <a
+          class="client-card"
+          href="<%= client.url %>"
+        >
+
+          <div class="client-img">
+
+            <img
+              src="<%= client.img %>"
+              alt="<%= client.name %>"
+            >
+
+            <span>
+              <%= client.type %>
+            </span>
+
+          </div>
+
+          <div class="client-body">
+
+            <h3>
+              <%= client.name %>
+            </h3>
+
+            <p>
+              <%= client.area %>
+            </p>
+
+            <!-- <small>
+              View Project →
+            </small> -->
+
+          </div>
+
+        </a>
+
+      <% }) %>
+
+    </div>
+
+
+
+    <!-- BEFORE AFTER -->
+    <div class="section-header center">
+
+      <span></span>
+
+      <h2>
+        Before & After in <%= page.city %>
+      </h2>
+
+      <span></span>
+
+    </div>
+
+
+
+    <div class="before-after-scroll">
+
+      <% page.beforeAfter.forEach(item => { %>
+
+        <button
+          class="ba-card"
+          onclick="openBeforeAfter(
+            '<%= item.title %>',
+            '<%= item.text %>',
+            '<%= item.before %>',
+            '<%= item.after %>'
+          )"
+        >
+
+          <div class="ba-images">
+
+            <div>
+
+              <img
+                src="<%= item.before %>"
+                alt="Before <%= item.title %>"
+              >
+
+              <span>
+                Before
+              </span>
+
+            </div>
+
+            <div>
+
+              <img
+                src="<%= item.after %>"
+                alt="After <%= item.title %>"
+              >
+
+              <span>
+                After
+              </span>
+
+            </div>
+
+          </div>
+
+          <h3>
+            <%= item.title %>
+          </h3>
+
+          <p>
+            <%= item.text %>
+          </p>
+
+        </button>
+
+      <% }) %>
+
+    </div>
+
+
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-grid">
+
+      <!-- FAQ -->
+      <div class="panel faq-panel">
+
+        <h2>
+          Frequently Asked Questions
+        </h2>
+
+        <div class="faq-scroll">
+
+          <details>
+
+            <summary>
+              How much does window cleaning cost in <%= page.city %>?
+            </summary>
+
+            <p>
+              <%= page.faqCost %>
+            </p>
+
+          </details>
+
+
+
+          <details>
+
+            <summary>
+              How often should windows be cleaned in <%= page.city %>?
+            </summary>
+
+            <p>
+              <%= page.faqFrequency %>
+            </p>
+
+          </details>
+
+
+
+          <details>
+
+            <summary>
+              Do you clean storefronts and restaurants?
+            </summary>
+
+            <p>
+              Yes. The Window Knight services restaurants,
+              storefronts, offices, gyms, and residential properties.
+            </p>
+
+          </details>
+
+
+
+          <details>
+
+            <summary>
+              Are you insured?
+            </summary>
+
+            <p>
+              Yes. The Window Knight LLC is fully insured.
+            </p>
+
+          </details>
+
+
+
+          <details>
+
+            <summary>
+              What nearby areas do you service?
+            </summary>
+
+            <p>
+              <%= page.faqAreas %>
+            </p>
+
+          </details>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- MAP -->
+      <div class="panel map-panel">
+
+        <h2>
+          Proudly Serving <%= page.city %> & Surrounding Areas
+        </h2>
+
+        <div class="map-layout">
+
+          <div id="serviceMap"></div>
+
+          <ul class="area-list">
+
+            <% page.areas.forEach(area => { %>
+
+              <li>
+                <%= area %>
+              </li>
+
+            <% }) %>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- CTA -->
+      <div class="panel quote-panel">
+
+        <img
+          src="/assets/images/window_knight_logo.png"
+          alt="The Window Knight"
+          class="knight-icon"
+        >
+
+        <h2>
+          <%= page.quoteTitle %>
+        </h2>
+
+        <p>
+          Fast. Easy. No Obligation.
+        </p>
+
+        <a
+          href="/quote"
+          class="quote-btn"
+        >
+          Get Free Quote →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</section>
+<%- include("./layout/footer.ejs") %>
