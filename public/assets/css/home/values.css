@@ -10,7 +10,7 @@
   overflow: hidden;
   color: white;
   background-position:center top;
-background-image: linear-gradient(rgba(75, 25, 64, .7), rgba(75, 25, 64, .5)), url(./../../images/what_we_do_6_scottsdale.png);
+background-image: linear-gradient(rgba(75, 25, 64, .7), rgba(75, 25, 64, .5)), url(./../../images/what_we_do_6_scottsdale.webp);
 }
 
 .values-left h2 {
@@ -118,7 +118,7 @@ background-image: linear-gradient(rgba(75, 25, 64, .7), rgba(75, 25, 64, .5)), u
       background-size: cover;
       overflow: hidden;
       color: white;
-      background-image: linear-gradient(rgba(75, 25, 64, 1), rgba(75, 25, 64, .5)), url(./../../images/wet_new.png);
+      background-image: linear-gradient(rgba(75, 25, 64, 1), rgba(75, 25, 64, .5)), url(./../../images/wet_new.webp);
     }
     .values-left h2 {
       font-family: 'Teko', sans-serif;

@@ -6,7 +6,7 @@
     margin: auto;
     position: relative;
     z-index: 98;
-    background:linear-gradient(to  right bottom , rgba(0, 20, 30, .75), rgba(0, 35, 50, .75), rgba(0, 50, 70, .75)),url("./../../images/what_we_do_6_scottsdale.png") no-repeat top left ;
+    background:linear-gradient(to  right bottom , rgba(0, 20, 30, .75), rgba(0, 35, 50, .75), rgba(0, 50, 70, .75)),url("./../../images/what_we_do_6_scottsdale.webp") no-repeat top left ;
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     margin-top: -7.5%;
