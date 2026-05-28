@@ -127,9 +127,15 @@ section{
 .client-card,
 .ba-card,
 .panel {
+  padding:10px;
   background: linear-gradient(180deg, #06243b, #021526);
   border: 1px solid rgba(36, 196, 255, .28);
   border-radius: 12px;
+}
+
+.ba-h3{
+  padding-top:20px;
+  /* margin-top:50px; */
 }
 
 .service-grid article {
