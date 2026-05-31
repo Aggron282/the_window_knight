@@ -30,6 +30,8 @@ router.get("/window-cleaning/chandler",userController.GetChandlerPage);
 router.get("/window-cleaning/tempe",userController.GetTempePage);
 router.get("/window-cleaning/phoenix",userController.GetPhoenixPage);
 router.get("/window-cleaning/mesa",userController.GetMesaPage);
+router.get("/window-cleaning/arcadia",userController.GetArcadiaPage);
+router.get("/window-cleaning/north-scottsdale",userController.GetNorthScottsdalePage);
 
 // User Posts to Admin
 router.post("/admin/subscribe",check("email").isEmail().normalizeEmail(),userToOwnerController.Subscribe)

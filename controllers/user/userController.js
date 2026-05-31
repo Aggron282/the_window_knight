@@ -73,6 +73,16 @@ const GetMesaPage = (req,res,next) => {
 
 }
 
+
+const GetArcadiaPage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+      data.citySlug = "arcadia";
+
+      res.render(path.join(rootDir,"views","/user/places.ejs"),data);
+
+}
+
 const GetChandlerPage = (req,res,next) => {
 
       var data = returnData("About Us","/about_us",1,"about.css",req);
@@ -106,7 +116,7 @@ const GetPhoenixPage = (req,res,next) => {
 const GetNorthScottsdalePage = (req,res,next) => {
 
       var data = returnData("About Us","/about_us",1,"about.css",req);
-      data.citySlug = "north scottsdale";
+      data.citySlug = "north-scottsdale";
       res.render(path.join(rootDir,"views","/user/places.ejs"),data);
 
 }
@@ -205,4 +215,5 @@ exports.GetNorthScottsdalePage = GetNorthScottsdalePage;
 exports.GetTempePage = GetTempePage;
 exports.GetChandlerPage = GetChandlerPage;
 exports.GetMesaPage = GetMesaPage;
+exports.GetArcadiaPage =GetArcadiaPage;
 exports.GetGilbertPage = GetGilbertPage;
