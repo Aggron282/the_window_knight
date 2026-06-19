@@ -10,6 +10,23 @@
 
     <ul class="nav_links">
       <li><a href="/" class="link_nav">Home</a></li>
+      <li class="wk-services-dropdown">
+        <a href="#" class="link_nav">Service Areas ▼</a>
+
+        <div class="wk-services-menu">
+          <a href="/window-cleaning/scottsdale">Scottsdale Services</a>
+          <a href="/window-cleaning/tempe">Tempe Services</a>
+          <a href="/window-cleaning/downtown-phoenix">Downtown Phoenix Services</a>
+          <a href="/window-cleaning/ahwatukee">Ahwatukee Services</a>
+          <a href="/window-cleaning/north-scottsdale">North Scottsdale Services</a>
+          <a href="/window-cleaning/chandler">Chandler Services</a>
+          <a href="/window-cleaning/gilbert">Gilbert Services</a>
+          <a href="/window-cleaning/arcadia">Arcadia Services</a>
+          <a href="/window-cleaning/mesa">Mesa Services</a>
+        </div>
+      </li>
+
+
       <li><a href="/blogs" target="_blank" class="link_nav">Window Washing 101</a></li>
       <li><a href="/about" class="link_nav">About Us</a></li>
       <li><a href="/contact_us" class="link_nav">Contact Us</a></li>
@@ -17,7 +34,7 @@
     </ul>
   </div>
 
-  <!-- Hamburger Button (Mobile Only) -->
+
   <nav class="mobile-navbar">
   <div class="nav-header">
     <div class="menu-toggle" id="menuToggle">
@@ -61,4 +78,16 @@
       });
     });
   })();
+
+document.addEventListener('DOMContentLoaded', function () {
+const mobileDropdown = document.querySelector('.mobile-dropdown-toggle');
+const mobileMenu = document.querySelector('.mobile-dropdown-menu');
+console.log(mobileMenu);
+if (mobileDropdown && mobileMenu) {
+mobileDropdown.addEventListener('click', function () {
+  mobileMenu.classList.toggle('open');
+});
+}
+});
+
 </script>

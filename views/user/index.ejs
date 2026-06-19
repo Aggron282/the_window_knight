@@ -3,6 +3,7 @@
   <%- include("./layout/modal.ejs") %>
 
     <div class="container-fluid home_page" >
+      <%- include("./layout/contact.ejs") %>
 
       <div class="navbar_wrapper">
           <div class="navbar_container showcase_navbar">
@@ -10,6 +11,27 @@
           </div>
       </div>
 
+            <!-- <div id="instagram-test"></div>
+
+      <script>
+      window.addEventListener("load", async () => {
+
+        try {
+
+          const response = await fetch("/api/instagram-posts");
+          const posts = await response.json();
+
+          console.log(posts);
+
+          document.getElementById("instagram-test").innerHTML =
+            `<pre>${JSON.stringify(posts, null, 2)}</pre>`;
+
+        } catch(err) {
+          console.error(err);
+        }
+
+      });
+      </script> -->
       <div class="relative c2ontent">
 
         <%- include("./layout/home/landing.ejs") %>

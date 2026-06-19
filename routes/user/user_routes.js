@@ -18,6 +18,7 @@ router.get("/quoter",userController.GetQuoterPage);
 // Get About Page
 router.get("/about",userController.GetAboutUsPage);
 
+router.get("/api/instagram-posts", userController.GetInstagramPosts);
 // Get Schedule Page
 router.get("/schedule",userController.GetSchedulePage);
 

@@ -17,6 +17,71 @@ const { detect } = require('detect-browser');
 var modal = null;
 var lock = false;
 
+
+require("dotenv").config();
+const axios = require("axios");
+
+let instagramCache = {
+  posts: [],
+  lastFetched: 0
+};
+
+const GetInstagramPosts = async (req, res, next) => {
+  try {
+    const now = Date.now();
+    const cacheTime = 1000 * 60 * 60 * 6; // 6 hours
+
+    if (instagramCache.posts.length && now - instagramCache.lastFetched < cacheTime) {
+      return res.json(instagramCache.posts);
+    }
+
+    const fields = [
+      "id",
+      "caption",
+      "media_type",
+      "media_url",
+      "thumbnail_url",
+      "permalink",
+      "timestamp",
+      "like_count",
+      "comments_count"
+    ].join(",");
+
+    const { data } = await axios.get(
+      `https://graph.facebook.com/v22.0/${process.env.IG_USER_ID}/media`,
+      {
+        params: {
+          fields,
+          limit: 20,
+          access_token: process.env.IG_ACCESS_TOKEN
+        }
+      }
+    );
+
+    const posts = data.data.map(post => ({
+      id: post.id,
+      caption: post.caption || "",
+      type: post.media_type,
+      image: post.media_type === "VIDEO" ? post.thumbnail_url : post.media_url,
+      video: post.media_type === "VIDEO" ? post.media_url : null,
+      link: post.permalink,
+      likes: post.like_count || 0,
+      comments: post.comments_count || 0,
+      date: post.timestamp
+    }));
+
+    instagramCache = {
+      posts,
+      lastFetched: now
+    };
+
+    res.json(posts);
+  } catch (err) {
+    console.log("Instagram API Error:", err.response?.data || err.message);
+    res.status(500).json({ message: "Could not load Instagram posts" });
+  }
+};
+
 var data_rendered_to_page = {
     pageTitle:"",
     values:Values,
@@ -217,3 +282,4 @@ exports.GetChandlerPage = GetChandlerPage;
 exports.GetMesaPage = GetMesaPage;
 exports.GetArcadiaPage =GetArcadiaPage;
 exports.GetGilbertPage = GetGilbertPage;
+exports.GetInstagramPosts = GetInstagramPosts;
