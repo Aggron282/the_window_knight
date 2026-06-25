@@ -24,6 +24,7 @@ router.get("/schedule",userController.GetSchedulePage);
 
 // Get Contact Page
 router.get("/contact_us",userController.GetContactUsPage);
+router.get("/gallery",userController.GetGalleryPage);
 
 router.get("/window-cleaning/scottsdale",userController.GetPlacesPage);
 router.get("/window-cleaning/gilbert",userController.GetGilbertPage);

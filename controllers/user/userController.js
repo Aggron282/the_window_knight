@@ -138,6 +138,15 @@ const GetMesaPage = (req,res,next) => {
 
 }
 
+const GetGalleryPage = (req,res,next) => {
+
+      var data = returnData("About Us","/about_us",1,"about.css",req);
+
+      res.render(path.join(rootDir,"views","/user/gallery.ejs"),data);
+
+}
+
+
 
 const GetArcadiaPage = (req,res,next) => {
 
@@ -282,4 +291,5 @@ exports.GetChandlerPage = GetChandlerPage;
 exports.GetMesaPage = GetMesaPage;
 exports.GetArcadiaPage =GetArcadiaPage;
 exports.GetGilbertPage = GetGilbertPage;
+exports.GetGalleryPage = GetGalleryPage;
 exports.GetInstagramPosts = GetInstagramPosts;
