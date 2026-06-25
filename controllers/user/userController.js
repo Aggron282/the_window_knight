@@ -273,6 +273,51 @@ const GetContactUsPage = (req,res,next)=>{
 
 }
 
+const RecieveQuote =  async (req, res) => {
+  try {
+    const {
+      service,
+      firstName,
+      lastName,
+      email,
+      phone,
+      address,
+      message
+    } = req.body;
+
+    if (!service || !firstName || !lastName || !email || !phone || !address || !message) {
+      return res.status(400).json({
+        success: false,
+        message: "Please fill out every field."
+      });
+    }
+
+    console.log("New Free Quote Request:", {
+      service,
+      firstName,
+      lastName,
+      email,
+      phone,
+      address,
+      message,
+      submittedAt: new Date()
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Quote request received."
+    });
+
+  } catch (error) {
+    console.error("Quote form error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server error. Please try again."
+    });
+  }
+};
+
 exports.GetBlogPage = GetBlogPage;
 exports.GetBlogDetailPage = GetBlogDetailPage;
 exports.GetAboutUsPage = GetAboutUsPage;
@@ -290,6 +335,8 @@ exports.GetTempePage = GetTempePage;
 exports.GetChandlerPage = GetChandlerPage;
 exports.GetMesaPage = GetMesaPage;
 exports.GetArcadiaPage =GetArcadiaPage;
+exports.RecieveQuote = RecieveQuote;
+
 exports.GetGilbertPage = GetGilbertPage;
 exports.GetGalleryPage = GetGalleryPage;
 exports.GetInstagramPosts = GetInstagramPosts;

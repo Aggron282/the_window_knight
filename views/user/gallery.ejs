@@ -107,6 +107,7 @@
   <!-- Custom Injection -->
   <link rel="stylesheet" type="text/css" href="./assets/css/home/home.css" />
   <link rel="stylesheet" type="text/css" href="./assets/css/home/animations.css" />
+  <link rel="stylesheet" type="text/css" href="/assets/css/quote_modal.css" />
 
   <!-- Local SEO Structured Data -->
   <script type="application/ld+json">
@@ -319,5 +320,92 @@
     </section>
   </main>
 
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "The Window Knight",
+    "image": "https://thewindowknight.com/assets/images/logo.png",
+    "@id": "https://thewindowknight.com/",
+    "url": "https://thewindowknight.com/",
+    "telephone": "+1-480-842-3660",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "7131 E Rancho Vista Drive",
+      "addressLocality": "Scottsdale",
+      "addressRegion": "AZ",
+      "postalCode": "85260",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 33.4484,
+      "longitude": -112.0740
+    },
+    "openingHours": "Mo-Sa 08:00-18:00",
+    "priceRange": "$$",
+    "description": "The Window Knight is a locally-owned window cleaning company based in Phoenix, AZ. Offering residential and commercial window cleaning with streak-free results and honest service."
+  }
+  </script>
+
+
+      <script>
+        const modal = document.getElementById("wkQuoteModal");
+        const form = document.getElementById("wkQuoteForm");
+        const statusText = document.getElementById("wkQuoteStatus");
+
+        document.querySelectorAll(".free-quote-pop").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const modal = document.getElementById("wkQuoteModal");
+            console.log(modal)
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+          });
+        });
+
+        function closeQuoteModal() {
+          modal.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+
+        document.querySelector(".wk-quote-close").addEventListener("click", closeQuoteModal);
+        document.querySelector(".wk-quote-overlay").addEventListener("click", closeQuoteModal);
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          statusText.textContent = "Sending...";
+          statusText.style.color = "#007fa3";
+
+          const formData = Object.fromEntries(new FormData(form));
+
+          try {
+            const response = await fetch("/get_my_quote", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(formData)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.message || "Something went wrong.");
+            }
+
+            statusText.textContent = "Request sent! We’ll reach out soon.";
+            statusText.style.color = "green";
+            form.reset();
+
+            setTimeout(closeQuoteModal, 1400);
+          } catch (error) {
+            statusText.textContent = error.message;
+            statusText.style.color = "crimson";
+          }
+        });
+  </script>
 </body>
 </html>

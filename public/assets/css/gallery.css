@@ -6,7 +6,7 @@ body {
 }
 
 .gallery-page {
-  padding: 130px 5vw 60px;
+  padding: 110px 2vw 30px;
   background:
     linear-gradient(rgba(0, 38, 48, 0.92), rgba(0, 38, 48, 0.96)),
     url("/images/window-cleaning-bg.jpg") center/cover fixed;
@@ -41,7 +41,9 @@ body {
   max-width: 1450px;
   margin: auto;
 }
-
+p{
+  font-size:16px !important;
+}
 .gallery-card {
   break-inside: avoid;
   margin-bottom: 18px;

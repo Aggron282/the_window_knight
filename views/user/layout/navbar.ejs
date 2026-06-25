@@ -1,98 +1,3 @@
-<!-- <div class="navbar_custom">
-
-  <div class="banner">Reliable & High-Quality Window Cleaning!</div>
-
-  <div class="navbar_home n-desktop">
-    <div class="logo-title-container">
-      <img class="logo_new" src="/assets/images/window_knight_logo.png" alt="Logo">
-      <p class="link_nav--title">The Window Knight</p>
-    </div>
-
-    <ul class="nav_links">
-      <li><a href="/" class="link_nav">Home</a></li>
-      <li class="wk-services-dropdown">
-        <a href="#" class="link_nav">Service Areas ▼</a>
-
-        <div class="wk-services-menu">
-          <a href="/window-cleaning/scottsdale">Scottsdale Services</a>
-          <a href="/window-cleaning/tempe">Tempe Services</a>
-          <a href="/window-cleaning/downtown-phoenix">Downtown Phoenix Services</a>
-          <a href="/window-cleaning/ahwatukee">Ahwatukee Services</a>
-          <a href="/window-cleaning/north-scottsdale">North Scottsdale Services</a>
-          <a href="/window-cleaning/chandler">Chandler Services</a>
-          <a href="/window-cleaning/gilbert">Gilbert Services</a>
-          <a href="/window-cleaning/arcadia">Arcadia Services</a>
-          <a href="/window-cleaning/mesa">Mesa Services</a>
-        </div>
-      </li>
-
-      <li>(480)-822-0511</li>
-      <li><a <a href="mailto:marco@thewindowknight.com?subject=Get a Quote">Email Us</a></li>
-      <li><a href="/blogs" target="_blank" class="link_nav">Window Washing 101</a></li>
-      <li><a href="/about" class="link_nav">About Us</a></li>
-      <li><a href="/contact_us" class="link_nav">Contact Us</a></li>
-      <li class="q-btn"><a href="/quoter" target="_blank" class="link_nav">Free Quote</a></li>
-    </ul>
-  </div>
-
-
-  <nav class="mobile-navbar">
-  <div class="nav-header">
-    <div class="menu-toggle" id="menuToggle">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    <h1 class="logo">The Window Knight</h1>
-
-  </div>
-
-  <ul class="nav-links" id="navLinks">
-    <li><a href="/">Home</a></li>
-    <li><a href="/blogs">Window Washing 101</a></li>
-    <li><a href="/about">About Us</a></li>
-    <li><a href="/contact_us">Contact Us</a></li>
-    <li><a href="/quoter" class="quote-btn">Free Quote</a></li>
-  </ul>
-</nav>
-
-
-</div>
-
-<script>
-  (function () {
-    var menuToggle = document.getElementById('menuToggle');
-    var navLinks   = document.getElementById('navLinks');
-    if (!menuToggle || !navLinks) return;
-
-    // open/close on hamburger click
-    menuToggle.addEventListener('click', function () {
-      menuToggle.classList.toggle('open');
-      navLinks.classList.toggle('open');
-    });
-
-    // optional: close when a link is clicked
-    navLinks.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        menuToggle.classList.remove('open');
-        navLinks.classList.remove('open');
-      });
-    });
-  })();
-
-document.addEventListener('DOMContentLoaded', function () {
-const mobileDropdown = document.querySelector('.mobile-dropdown-toggle');
-const mobileMenu = document.querySelector('.mobile-dropdown-menu');
-console.log(mobileMenu);
-if (mobileDropdown && mobileMenu) {
-mobileDropdown.addEventListener('click', function () {
-  mobileMenu.classList.toggle('open');
-});
-}
-});
-
-</script> -->
-
 <div class="wk-nav-shell">
   <header class="wk-nav">
     <a href="/" class="wk-nav-brand">
@@ -125,7 +30,7 @@ mobileDropdown.addEventListener('click', function () {
         <div class="wk-nav-menu">
           <a href="/about">About Us</a>
           <a href="/contact_us">Contact Us</a>
-
+          <a href="/gallery">Gallery</a>
           <a href="/blogs">Window Washing 101</a>
           <a href="mailto:marco@thewindowknight.com?subject=Get a Quote">Email Us</a>
         </div>
@@ -136,7 +41,7 @@ mobileDropdown.addEventListener('click', function () {
       <a href="mailto:marco@thewindowknight.com?subject=Free Quote">Email Us</a>
 
       <a href="tel:4808220511" class="wk-nav-phone">(480) 822-0511</a>
-      <a href="/quoter" class="wk-nav-quote">Free Quote</a>
+      <button  class="wk-nav-quote free-quote-pop">Free Quote</button>
     </div>
 
     <button class="wk-mobile-toggle" id="wkMobileToggle" type="button">☰</button>
@@ -154,7 +59,7 @@ mobileDropdown.addEventListener('click', function () {
     <a href="mailto:marco@thewindowknight.com?subject=Free Quote">Email Us</a>
     <a href="/blogs">Window Washing 101</a>
     <a href="tel:4808220511">(480) 822-0511</a>
-    <a href="/quoter" class="wk-mobile-quote">Free Quote</a>
+    <button class="wk-mobile-quote">Free Quote</button>
   </div>
 </div>
 

@@ -34,7 +34,7 @@ router.get("/window-cleaning/phoenix",userController.GetPhoenixPage);
 router.get("/window-cleaning/mesa",userController.GetMesaPage);
 router.get("/window-cleaning/arcadia",userController.GetArcadiaPage);
 router.get("/window-cleaning/north-scottsdale",userController.GetNorthScottsdalePage);
-
+router.post("/get_my_quote",check("email").isEmail().normalizeEmail(),userController.RecieveQuote)
 // User Posts to Admin
 router.post("/admin/subscribe",check("email").isEmail().normalizeEmail(),userToOwnerController.Subscribe)
 router.get("/blogs",userController.GetBlogPage);

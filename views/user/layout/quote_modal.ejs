@@ -1,0 +1,62 @@
+<div class="wk-quote-modal" id="wkQuoteModal">
+  <div class="wk-quote-overlay"></div>
+
+  <div class="wk-quote-box">
+    <button class="wk-quote-close" type="button">&times;</button>
+
+    <div class="wk-quote-top">
+      <div class="wk-stars">★★★★★</div>
+      <h2>Get a Free Quote</h2>
+      <p>We’ll respond within 6 hours!</p>
+    </div>
+
+    <form id="wkQuoteForm" class="wk-quote-form">
+      <label>Service Needed</label>
+      <select name="service" required>
+        <option value="">Select a service...</option>
+        <option value="Window Cleaning">Window Cleaning</option>
+        <option value="Pressure Washing">Pressure Washing</option>
+        <option value="Window Cleaning + Pressure Washing">Window Cleaning + Pressure Washing</option>
+        <option value="Commercial Storefront">Commercial Storefront</option>
+      </select>
+
+      <div class="wk-form-row">
+        <div>
+          <label>First Name</label>
+          <input name="firstName" type="text" placeholder="John" required>
+        </div>
+
+        <div>
+          <label>Last Name</label>
+          <input name="lastName" type="text" placeholder="Doe" required>
+        </div>
+      </div>
+
+      <div class="wk-form-row">
+        <div>
+          <label>Email</label>
+          <input name="email" type="email" placeholder="you@example.com" required>
+        </div>
+
+        <div>
+          <label>Phone</label>
+          <input name="phone" type="tel" placeholder="(555) 000-0000" required>
+        </div>
+      </div>
+
+      <label>Property Address</label>
+      <input name="address" type="text" placeholder="123 Main St, Phoenix, AZ" required>
+
+      <label>Tell Us About Your Property</label>
+      <textarea name="message" placeholder="Storefront, restaurant, home, number of panes, etc..." required></textarea>
+
+      <button class="wk-submit-btn" type="submit">
+        Send Request →
+      </button>
+
+      <p class="wk-call-text">Or call: <strong>(480) 822-0511</strong></p>
+
+      <p id="wkQuoteStatus" class="wk-quote-status"></p>
+    </form>
+  </div>
+</div>
