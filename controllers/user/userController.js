@@ -2,6 +2,7 @@ var express = require("express");
 var path = require("path");
 var rootDir = require("./../../util/path.js");
 const utility = require("./user_utlity.js");
+const nodemailer = require("nodemailer");
 
 const Gallery = require("./../../config/gallery.js");
 const Schedule = require("./../../data/schedule.js");
@@ -273,7 +274,8 @@ const GetContactUsPage = (req,res,next)=>{
 
 }
 
-const RecieveQuote =  async (req, res) => {
+
+const RecieveQuote = async (req, res) => {
   try {
     const {
       service,
@@ -292,15 +294,74 @@ const RecieveQuote =  async (req, res) => {
       });
     }
 
-    console.log("New Free Quote Request:", {
-      service,
-      firstName,
-      lastName,
-      email,
-      phone,
-      address,
-      message,
-      submittedAt: new Date()
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: process.env.SMTP_EMAIL,
+        pass: process.env.SMTP_PASSWORD
+      }
+    });
+
+    const fullName = `${firstName} ${lastName}`;
+
+    await transporter.sendMail({
+      from: `"The Window Knight" <${process.env.SMTP_EMAIL}>`,
+      to: process.env.SMTP_EMAIL,
+      subject: `NEW QUOTE REQUEST - ${fullName}`,
+      html: `
+        <div style="font-family:Arial,sans-serif;background:#0b0f14;color:#fff;padding:30px;">
+          <h1 style="font-size:34px;color:#d4af37;margin-bottom:20px;">NEW QUOTE</h1>
+
+          <div style="background:#151b22;padding:20px;border-radius:12px;">
+            <p><strong>Service:</strong> ${service}</p>
+            <p><strong>Name:</strong> ${fullName}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            <p><strong>Address:</strong> ${address}</p>
+            <p><strong>Message:</strong></p>
+            <p>${message}</p>
+          </div>
+        </div>
+      `
+    });
+
+    await transporter.sendMail({
+      from: `"The Window Knight" <${process.env.SMTP_EMAIL}>`,
+      to: email,
+      subject: "We received your window cleaning quote request",
+      html: `
+        <div style="font-family:Arial,sans-serif;background:#f5f5f5;padding:30px;color:#111;">
+          <div style="max-width:600px;margin:auto;background:white;border-radius:14px;overflow:hidden;">
+            <div style="background:#0b0f14;color:white;padding:25px;text-align:center;">
+              <h1 style="margin:0;color:#d4af37;">The Window Knight</h1>
+              <p style="margin-top:8px;">Quote Request Received</p>
+            </div>
+
+            <div style="padding:25px;">
+              <h2>Hi ${firstName},</h2>
+
+              <p>
+                Thank you for reaching out to The Window Knight.
+                We received your quote request and will get back to you within
+                <strong>8 hours</strong>.
+              </p>
+
+              <h3>Your Details</h3>
+              <p><strong>Service:</strong> ${service}</p>
+              <p><strong>Name:</strong> ${fullName}</p>
+              <p><strong>Phone:</strong> ${phone}</p>
+              <p><strong>Address:</strong> ${address}</p>
+              <p><strong>Message:</strong> ${message}</p>
+
+              <p style="margin-top:25px;">
+                Best,<br>
+                Marco<br>
+                The Window Knight
+              </p>
+            </div>
+          </div>
+        </div>
+      `
     });
 
     return res.status(200).json({
@@ -317,6 +378,7 @@ const RecieveQuote =  async (req, res) => {
     });
   }
 };
+
 
 exports.GetBlogPage = GetBlogPage;
 exports.GetBlogDetailPage = GetBlogDetailPage;

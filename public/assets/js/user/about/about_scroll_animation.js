@@ -26,18 +26,18 @@ animate_elements(el_title, "what-we-do--title--active", 200);
 animate_elements(el_desc, "what-we-do--desc--active", 400);
 animate_elements(el_quote, "link-btn--active", 600);
 animate_elements(el_contact, "link-btn--active", 800);
-animate_elements(el_work, "link-btn--active", 1000);
-animate_elements(mission_title,"mission_text--active",500);
-animate_elements(mission_description,"mission_text--active",1200);
-
-animate_elements(owner_title, "meet-owner-title--active", 200);
-animate_elements(owner_subtitle, "meet-owner-subtitle--active", 400);
-animate_elements(owner_contact, "meet-owner-btn--active", 600);
-animate_elements(owner_quote, "meet-owner-btn--active", 800);
-animate_elements(owner_desc, "meet-owner-desc--active", 1000);
-animate_elements(owner_picture_big,"meet-owner-picture--active",500);
-animate_elements(owner_picture_small,"meet-owner-picture--active",1200);
-animate_elements(map_section,"map-container--active",900);
+// animate_elements(el_work, "link-btn--active", 1000);
+// animate_elements(mission_title,"mission_text--active",500);
+// animate_elements(mission_description,"mission_text--active",1200);
+//
+// animate_elements(owner_title, "meet-owner-title--active", 200);
+// animate_elements(owner_subtitle, "meet-owner-subtitle--active", 400);
+// animate_elements(owner_contact, "meet-owner-btn--active", 600);
+// animate_elements(owner_quote, "meet-owner-btn--active", 800);
+// animate_elements(owner_desc, "meet-owner-desc--active", 1000);
+// animate_elements(owner_picture_big,"meet-owner-picture--active",500);
+// animate_elements(owner_picture_small,"meet-owner-picture--active",1200);
+// animate_elements(map_section,"map-container--active",900);
 
 
 

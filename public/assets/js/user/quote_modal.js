@@ -43,9 +43,31 @@
         throw new Error(data.message || "Something went wrong.");
       }
 
-      statusText.textContent = "Request sent! We’ll reach out soon.";
-      statusText.style.color = "green";
-      form.reset();
+      const userEmail = formData.email;
+
+      form.innerHTML = `
+        <div class="wk-success-screen">
+          <div class="wk-success-icon">✓</div>
+
+          <h2>Request Sent!</h2>
+
+          <div class="wk-next-box">
+            <h3>What Happens Next</h3>
+
+            <p>✉️ Confirmation sent to ${userEmail}</p>
+            <p>📞 Our team calls or texts you within a few hours to confirm details.</p>
+            <p>✓ We'll give you a transparent quote — no pressure, no surprise fees.</p>
+          </div>
+
+          <p class="wk-success-call">
+            Need to reach us right now? <strong>(480) 822-0511</strong>
+          </p>
+
+          <button type="button" class="wk-success-close">Close</button>
+        </div>
+      `;
+
+      document.querySelector(".wk-success-close").addEventListener("click", closeQuoteModal);
 
       setTimeout(closeQuoteModal, 1400);
     } catch (error) {

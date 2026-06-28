@@ -3,6 +3,7 @@
   overflow: hidden !important;
   position: relative;
   z-index: 9;
+  padding-bottom:20px;
 }
 
 .rain-grid{
