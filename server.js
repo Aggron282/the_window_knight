@@ -62,6 +62,13 @@ app.use(api_routes);
 app.use(admin_routes);
 
 app.use((req, res, next) => {
+  if (req.headers.host === 'thewindowknight.com') {
+    return res.redirect(301, 'https://www.thewindowknight.com' + req.originalUrl);
+  }
+  next();
+});
+
+app.use((req, res, next) => {
 
   if (req.hostname.endsWith('herokuapp.com')) {
     return res.redirect(`https://www.thewindowknight.com${req.url}`);
