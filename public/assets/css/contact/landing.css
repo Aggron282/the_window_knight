@@ -5,6 +5,7 @@
 
 .landing_background--about {
   width: 100%;
+
   min-height: 100vh;
   overflow: hidden;
   position: relative;
@@ -58,6 +59,7 @@
 
 .landing_background--about .text-container .title {
   font-size: 5rem;
+  margin-top: 25%;
   line-height: 1;
   text-shadow: 0 0 30px black;
 }
@@ -423,4 +425,232 @@
     .mission_text--description{
       font-size: 30px !important;
     }
+}
+
+.wk-video-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  min-height: clamp(560px, 78vh, 850px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #001923;
+}
+
+/* Hero wrapper controls the video, overlay, and interactive content layers */
+.wk-hero-wrapper {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Video */
+.wk-video-cta__video,
+.wk-hero-video {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0 !important;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+/* Branded Window Knight color overlay */
+.wk-video-cta__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to right bottom,
+      rgba(0, 20, 30, 0.92) 0%,
+      rgba(0, 35, 50, 0.78) 48%,
+      rgba(0, 50, 70, 0.58) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 10, 18, 0.16) 0%,
+      rgba(0, 20, 30, 0.08) 48%,
+      rgba(0, 10, 18, 0.48) 100%
+    );
+
+  box-shadow:
+    inset 0 0 150px rgba(0, 0, 0, 0.58),
+    inset 0 2px 0 rgba(0, 200, 255, 0.42),
+    inset 0 -2px 0 rgba(0, 200, 255, 0.42);
+}
+
+/* Subtle branded blue glow */
+.wk-video-cta__overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 72% 48%,
+      rgba(0, 200, 255, 0.14) 0%,
+      rgba(0, 160, 210, 0.07) 26%,
+      transparent 52%
+    );
+}
+
+/* Slight vignette to make the video more subtle */
+.wk-video-cta__overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 12, 20, 0.42) 0%,
+      transparent 36%,
+      transparent 68%,
+      rgba(0, 18, 28, 0.24) 100%
+    );
+}
+
+/* Content stays above overlay */
+.wk-video-cta__content,
+.wk-hero-section {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep all hero controls clickable */
+.wk-hero-left,
+.wk-email-row,
+.wk-input-field,
+.wk-send-button,
+.wk-social-links,
+.wk-social-links a {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+/* Keep overlay balanced on tablets */
+@media screen and (min-width: 768px) and (max-width: 1080px) {
+  .wk-video-cta {
+    min-height: clamp(540px, 72vh, 720px);
+  }
+
+  .wk-video-cta__overlay {
+    background:
+      linear-gradient(
+        to right bottom,
+        rgba(0, 20, 30, 0.90) 0%,
+        rgba(0, 35, 50, 0.74) 50%,
+        rgba(0, 50, 70, 0.56) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(0, 10, 18, 0.18) 0%,
+        rgba(0, 20, 30, 0.10) 48%,
+        rgba(0, 10, 18, 0.48) 100%
+      );
+  }
+
+  .wk-video-cta__content {
+    width: min(920px, calc(100% - 32px));
+    padding: 60px 24px;
+  }
+}
+
+/* Mobile overlay */
+@media (max-width: 600px) {
+  .wk-video-cta {
+    min-height: clamp(520px, 76svh, 680px);
+  }
+
+  .wk-video-cta__video,
+  .wk-hero-video {
+    object-position: center;
+  }
+
+  .wk-video-cta__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0, 20, 30, 0.90) 0%,
+        rgba(0, 35, 50, 0.76) 50%,
+        rgba(0, 20, 30, 0.90) 100%
+      );
+
+    box-shadow:
+      inset 0 0 95px rgba(0, 0, 0, 0.5),
+      inset 0 2px 0 rgba(0, 200, 255, 0.38),
+      inset 0 -2px 0 rgba(0, 200, 255, 0.38);
+  }
+
+  .wk-video-cta__overlay::before {
+    background:
+      radial-gradient(
+        circle at 50% 45%,
+        rgba(0, 200, 255, 0.10) 0%,
+        rgba(0, 160, 210, 0.04) 30%,
+        transparent 58%
+      );
+  }
+
+  .wk-video-cta__overlay::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0, 10, 18, 0.20) 0%,
+        transparent 40%,
+        rgba(0, 10, 18, 0.32) 100%
+      );
+  }
+
+  .wk-video-cta__content {
+    width: calc(100% - 28px);
+    padding: 54px 18px;
+  }
+}
+
+/* Short landscape screens */
+@media only screen
+  and (max-height: 600px)
+  and (orientation: landscape) {
+  .wk-video-cta {
+    min-height: 100vh;
+  }
+
+  .wk-video-cta__content {
+    padding: 38px 24px;
+  }
+}
+
+.wk-video-cta__overlay{
+  position: absolute !important;
+top: 0 !important;
+left: 0 !important;
+background: linear-gradient(
+    130deg,
+    rgba(0, 20, 30, 1),
+    rgba(0, 20, 30, 0.9),
+    rgba(0, 35, 50, 0.7),
+    rgba(0, 35, 50, 0.5),
+    rgba(0, 50, 70, 1)
+  ) !important;
+  background:black !important;
+background-size: cover;
+z-index: 9999 !important;
+width: 100% !important;
+height: 100% !important;
 }

@@ -1,123 +1,393 @@
-
-body{
-  background: linear-gradient(90deg, rgba(0, 20, 30, 1), rgba(0, 35, 50, 1), rgba(0, 50, 70, 1)) !important;
-
+body {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 20, 30, 1),
+      rgba(0, 35, 50, 1),
+      rgba(0, 50, 70, 1)
+    ) !important;
 }
+
+/* Main gallery section */
 .gallery-section {
-  padding: 20px 0;
-  background: linear-gradient(90deg, rgba(0, 20, 30, 1), rgba(0, 35, 50, 1), rgba(0, 50, 70, 1));
-  padding-top: 50px;
+  position: relative;
+  padding: 90px 0 110px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 20, 30, 1),
+      rgba(0, 35, 50, 1),
+      rgba(0, 50, 70, 1)
+    );
 }
 
 .gallery-container {
-  /* max-width: 1400px; */
-  margin: auto;
-  padding: 0 40px;
-  padding-bottom: 10%;
+  width: min(1600px, calc(100% - 60px));
+  margin: 0 auto;
+}
+
+/* Gallery heading area */
+.gallery-header {
+  max-width: 850px;
+  margin-bottom: 50px;
+}
+
+.gallery-eyebrow {
+  margin: 0 0 8px;
+
+  color: #28bfff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .gallery-heading {
-  font-size: 3.25rem;
-  font-weight: 600;
+  margin: 0 0 16px;
+
   color: white;
-  margin-bottom: 30px;
-  text-align: left;
+  font-family: "Teko", sans-serif;
+  font-size: clamp(3.2rem, 5vw, 5.5rem);
+  font-weight: 600;
+  line-height: 0.95;
 }
 
-.gallery-scroll {
-  display: flex;
-  overflow-x: auto;
-  gap: 20px;
-  scroll-behavior: smooth;
-  padding-bottom: 40px;
+.gallery-intro {
+  max-width: 760px;
+  margin: 0;
+
+  color: #ccefff;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+  line-height: 1.7;
 }
 
-.gallery-scroll::-webkit-scrollbar {
-  height: 10px;
+/* Project grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px;
 }
 
-.gallery-scroll::-webkit-scrollbar-thumb {
-  background-color: #bbb;
-  border-radius: 8px;
-}
-
-.gallery-scroll::-webkit-scrollbar-track {
-  background-color: #e4e4e4;
-}
-
-.gallery-item {
-  flex: 0 0 auto;
-  width: 300px;
-  border-radius: 12px;
+/* Individual project card */
+.project-card {
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  background-color: #ffffff;
-  transition: transform 0.3s ease;
+
+  background: #022733;
+  border: 1px solid rgba(40, 191, 255, 0.35);
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.025);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.gallery-item:hover {
-  transform: scale(1.03);
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(40, 191, 255, 0.8);
+
+  box-shadow:
+    0 28px 55px rgba(0, 0, 0, 0.35),
+    0 0 28px rgba(0, 183, 255, 0.12);
 }
 
-.gallery-item img {
-  width: 100%;
-  height: auto;
+/* Image section */
+.project-image-wrapper {
+  position: relative;
+  height: clamp(300px, 29vw, 470px);
+  overflow: hidden;
+
+  background: #001923;
+}
+
+.project-image {
   display: block;
+  width: 100%;
   height: 100%;
+
   object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.55s ease;
 }
 
-/* Responsive tweaks */
-@media (max-width: 768px) {
-  .gallery-heading {
-    font-size: 1.75rem;
-    text-align: center;
+.project-card:hover .project-image {
+  transform: scale(1.04);
+}
+
+/* Subtle image overlay */
+.project-image-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 20, 30, 0.03) 45%,
+      rgba(0, 20, 30, 0.38) 100%
+    );
+}
+
+/* Blue tag on image */
+.project-tag {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  z-index: 3;
+
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 26px;
+
+  color: white;
+  background:
+    linear-gradient(
+      135deg,
+      #20bfff,
+      #087fc4
+    );
+
+  border-radius: 0 0 18px 18px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.24),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Optional location label */
+.project-location {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 3;
+
+  padding: 8px 13px;
+
+  color: white;
+  background: rgba(0, 20, 30, 0.82);
+  border: 1px solid rgba(40, 191, 255, 0.4);
+  border-radius: 6px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  backdrop-filter: blur(7px);
+}
+
+/* Text section */
+.project-content {
+  min-height: 300px;
+  padding: 34px 36px 38px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 35, 48, 1),
+      rgba(0, 29, 40, 1)
+    );
+}
+
+.project-business-name {
+  margin: 0 0 16px;
+
+  color: white;
+  font-family: "Teko", sans-serif;
+  font-size: clamp(2.5rem, 3.1vw, 3.7rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.project-description {
+  margin: 0 0 26px;
+
+  color: #d3e8ef;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1rem, 1.2vw, 1.22rem);
+  line-height: 1.7;
+}
+
+/* Service details */
+.project-services {
+  display: grid;
+  gap: 13px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.project-service {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  color: #f4fbff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.project-check {
+  display: inline-flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+
+  color: #25c5ff;
+  border: 2px solid #25c5ff;
+  border-radius: 50%;
+
+  font-size: 0.8rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* Divider */
+.divider--gallery {
+  margin-top: 2.5%;
+}
+
+/* Tablet */
+@media screen and (max-width: 1050px) {
+  .gallery-section {
+    padding: 75px 0 90px;
   }
 
   .gallery-container {
-    padding: 0 20px;
+    width: min(100% - 40px, 950px);
   }
 
-  .gallery-item {
-    width: 240px;
-  }
-}
-.divider--gallery{
-  margin-top:2.5%;
-}
-@media (max-width: 480px) {
-  .gallery-heading {
-    font-size: 2rem;
+  .gallery-grid {
+    gap: 24px;
   }
 
-  .gallery-item {
-    width: 200px;
+  .project-image-wrapper {
+    height: 340px;
+  }
+
+  .project-content {
+    padding: 30px;
   }
 }
 
-@media screen and (min-width:1920px) {
-  .link_nav{
-    font-size:2.5rem;
-  }
-  .wk-hero-left{
-    margin-left: 40px;
-    margin-top: 40px;
-  }
-  .wk-description{
-    font-size:3rem !important;
-  }
-  .section-description{
-    font-size:2.5rem;
-  }
-  .link-btn{
-    font-size:3rem;
+/* Mobile */
+@media screen and (max-width: 750px) {
+  .gallery-section {
+    padding: 65px 0 80px;
   }
 
-.heading-container p{
-  font-size:3rem;
-}
-.map-header p{
-  font-size:2.5rem !important;
+  .gallery-container {
+    width: calc(100% - 28px);
+  }
+
+  .gallery-header {
+    margin-bottom: 35px;
+    text-align: center;
+  }
+
+  .gallery-eyebrow {
+    font-size: 0.85rem;
+  }
+
+  .gallery-intro {
+    font-size: 1rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .project-image-wrapper {
+    height: 310px;
+  }
+
+  .project-tag {
+    left: 18px;
+    min-height: 40px;
+    padding: 7px 18px;
+
+    font-size: 0.76rem;
+  }
+
+  .project-location {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .project-content {
+    min-height: 0;
+    padding: 28px 24px 32px;
+  }
+
+  .project-business-name {
+    font-size: 2.8rem;
+  }
+
+  .project-description {
+    font-size: 1rem;
+  }
 }
 
+/* Small phones */
+@media screen and (max-width: 430px) {
+  .gallery-container {
+    width: calc(100% - 20px);
+  }
+
+  .project-image-wrapper {
+    height: 260px;
+  }
+
+  .project-content {
+    padding: 25px 20px 28px;
+  }
+
+  .project-service {
+    font-size: 0.92rem;
+  }
+}
+
+/* Large screens */
+@media screen and (min-width: 1920px) {
+  .gallery-container {
+    width: min(1800px, calc(100% - 100px));
+  }
+
+  .gallery-grid {
+    gap: 42px;
+  }
+
+  .project-description {
+    font-size: 1.35rem;
+  }
+
+  .project-service {
+    font-size: 1.15rem;
+  }
 }

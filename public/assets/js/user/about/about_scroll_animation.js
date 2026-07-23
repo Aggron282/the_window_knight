@@ -21,11 +21,11 @@ const clean_section = document.querySelector(".knight-clean-section");
 
 animate_elements(clean_section, "knight-clean-section--active", 1000);
 
-
-animate_elements(el_title, "what-we-do--title--active", 200);
-animate_elements(el_desc, "what-we-do--desc--active", 400);
-animate_elements(el_quote, "link-btn--active", 600);
-animate_elements(el_contact, "link-btn--active", 800);
+// 
+// animate_elements(el_title, "what-we-do--title--active", 200);
+// animate_elements(el_desc, "what-we-do--desc--active", 400);
+// animate_elements(el_quote, "link-btn--active", 600);
+// animate_elements(el_contact, "link-btn--active", 800);
 // animate_elements(el_work, "link-btn--active", 1000);
 // animate_elements(mission_title,"mission_text--active",500);
 // animate_elements(mission_description,"mission_text--active",1200);

@@ -30,7 +30,7 @@
 }
 
 .knight-clean-section {
-  background: linear-gradient(to right bottom, rgba(0, 10, 20, 1),rgba(0, 10, 20, 0) ,rgba(0, 10, 20, 0)),url('./../../images/window_knight_art_17.png') no-repeat center center;
+  background: linear-gradient(to right bottom, rgba(0, 10, 20, 1),rgba(0, 10, 20, .5) ,rgba(0, 10, 20, 0)),url('./../../images/places/tempe/photos/residential-tempe-window-cleaning.webp') no-repeat top left;
   background-size: cover;
   position: relative;
   min-height: 600px;

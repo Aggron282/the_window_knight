@@ -12,10 +12,10 @@
   }
 }
 
-.mission_text--title{
+/* .mission_text--title{
   opacity:0;
 }
-
+ */
 
 
 .k-glow{
@@ -30,11 +30,11 @@
   z-index: 999;
 }
 
-.mission_text--description{
+/* .mission_text--description{
   opacity: 0;
-}
+} */
 
-
+/*
 .what-we-do--title{
   opacity: 0;
   transform: scale(1);
@@ -44,8 +44,8 @@
 .what-we-do--desc{
   opacity: 0;
   transform: scale(1);
-}
-
+} */
+/*
 .header-banner{
   opacity: 0;
 }
@@ -53,7 +53,7 @@
 .meet_team_container--banner{
   opacity: 0;
   transform: scale(1);
-}
+} */
 
 .header-banner--active{
   opacity: 1;
@@ -97,7 +97,7 @@
 
 }
 
-.link-btn {
+/* .link-btn {
   opacity:0;
   transform: scale(0);
 }
@@ -106,7 +106,7 @@
   transform: scale(1)  ;
   animation: fadeInScale .5s ease-in 1  ;
 
-}
+} */
 
 
 .k-glow{
@@ -366,7 +366,7 @@
 }
 
 
-.meet-owner-title {
+/* .meet-owner-title {
   opacity:0;
   transform: translateY(50px);
 }
@@ -389,8 +389,8 @@
 .meet-owner-btn--contact {
   opacity:0;
   transform: translateX(50px);
-}
-
+} */
+/*
 .meet-owner-btn--active{
   opacity:1;
   transform: rotate(0deg);
@@ -422,13 +422,13 @@
   animation: owner_title .7s ease-in 1;
   opacity:1;
   transform: translateY(0px);
-}
+} */
 
-.meet-owner-desc--active{
+/* .meet-owner-desc--active{
   animation: owner_desc .5s ease-in 1;
   opacity: 1;
   transform: translateX(0px);
-}
+} */
 @keyframes map_section {
  0%{
    transform: translateY(100px) scaleY(.5);
@@ -443,7 +443,7 @@
    opacity: 1;
  }
 }
-
+/*
 .map-container{
   transform: translateY(100px) scale(.5);
   opacity: 0;
@@ -452,7 +452,7 @@
   transform: translateY(0px) scale(1);
   opacity:1;
   animation:map_section .6s ease-in 1;
-}
+} */
 
 
 /* BASE (INACTIVE) STATE */
