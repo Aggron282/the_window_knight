@@ -1,0 +1,184 @@
+
+<%
+const gallery = [
+    // { type: 'video', src: 'https://res.cloudinary.com/dyupqvxaw/video/upload/v1796358138/video-1101_singular_display_2_wjjjya.mov' },
+    { type: 'image', src: './assets/images/rubios_before_after_pressure_washing_gilbert.webp' },
+    { type: 'image', src: './assets/images/IMG_3178.png' },
+    { type: 'image', src: './assets/images/ss.png' },
+
+    { type: 'image', src: './assets/images/rubios_pressure_washing_gilbert_2.png' },
+    { type: 'image', src: './assets/images/rr.webp' },
+
+    { type: 'image', src: './assets/images/window_cleaning_pita_jungle_chandler.jpg' },
+    { type: 'image', src: './assets/images/filthy_animal_tempe_window_cleaning.webp' },
+
+
+    // { type: 'video', src: 'https://res.cloudinary.com/dyupqvxaw/video/upload/v1796358245/video-1193_singular_display_cwzidi.mov' },
+    { type: 'image', src: './assets/images/rubios_before_after_pressure_washing_gilbert.webp' },
+    { type: 'image', src: './assets/images/boyer_cafe_north_phoenix_window_cleaning.webp' },
+    // { type: 'video', src: 'https://res.cloudinary.com/dyupqvxaw/video/upload/v1796357182/video-1130_singular_display_1_opcchz.mov' },
+    { type: 'image', src: './assets/images/rubios_before_after_window_cleaning_gilbert.webp' },
+    // { type: 'video', src: 'https://res.cloudinary.com/dyupqvxaw/video/upload/v1796357167/IMG_3178_vtfx9l.mov' },
+    { type: 'image', src: './assets/images/nail_project_llc_sun_city_window_cleaning.webp' },
+    // { type: 'video', src: 'https://res.cloudinary.com/dyupqvxaw/video/upload/v1796358257/video-1186_singular_display_fzpdja.mov' },
+    { type: 'image', src: './assets/images/qdoba_glendale_window_cleaning.webp' },
+    { type: 'image', src: './assets/images/chipotle_north_scottsdale_window_cleaning.webp' },
+    // { type: 'video', src: 'https://res.cloudinary.com/dyupqvxaw/video/upload/v1796358261/video-1200_singular_display_1_m2lrg4.mov' },
+    { type: 'image', src: './assets/images/yogurtland_glendale_window_cleaning.webp' },
+    { type: 'image', src: './assets/images/rubios_pressure_washing_gilbert_.png' },
+    { type: 'image', src: './assets/images/basic_training_window_cleaning_scottsdale.webp' },
+    // { type: 'image', src: './assets/images/window_cleaning_pita_jungle_chandler.jpg' },
+    // { type: 'image', src: './assets/images/rubios_pressure_washing_gilbert_.png' },
+    // { type: 'image', src: './assets/images/before.webp' },
+];
+%>
+
+<section class="wk-gallery" aria-label="Project gallery">
+
+    <div class="wk-gallery-wrapper">
+
+        <button class="wk-gallery-arrow wk-prev"
+                type="button"
+                aria-label="Previous projects">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M15 5L8 12L15 19"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </button>
+
+        <div class="wk-gallery-track" tabindex="0"
+             aria-label="Scrollable project media">
+
+            <% gallery.forEach((item, index) => { %>
+
+                <div class="wk-gallery-item">
+
+                    <% if (item.type === 'video') { %>
+
+                        <video
+                            src="<%= item.src %>"
+                            poster="<%= item.poster %>"
+                            preload="none"
+                            playsinline
+                            controls
+                            aria-label="Project video <%= index + 1 %>">
+                        </video>
+
+                    <% } else { %>
+
+                        <img
+                            src="<%= item.src %>"
+                            alt="<%= item.alt || 'Window Knight project ' + (index + 1) %>"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false">
+
+                    <% } %>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+        <button class="wk-gallery-arrow wk-next"
+                type="button"
+                aria-label="Next projects">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 5L16 12L9 19"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </button>
+
+    </div>
+
+    <div class="wk-gallery-progress" aria-hidden="true">
+        <div class="wk-gallery-progress-bar"></div>
+    </div>
+
+</section>
+
+<script>
+document.querySelectorAll('.wk-gallery').forEach(gallery => {
+    const track = gallery.querySelector('.wk-gallery-track');
+    const prev = gallery.querySelector('.wk-prev');
+    const next = gallery.querySelector('.wk-next');
+    const progress = gallery.querySelector('.wk-gallery-progress-bar');
+
+    const getStep = () => {
+        const item = track.querySelector('.wk-gallery-item');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return item ? item.offsetWidth + gap : track.clientWidth;
+    };
+
+    const scrollBehavior = () =>
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth';
+
+    prev.addEventListener('click', () => {
+        track.scrollBy({
+            left: -getStep(),
+            behavior: scrollBehavior()
+        });
+    });
+
+    next.addEventListener('click', () => {
+        track.scrollBy({
+            left: getStep(),
+            behavior: scrollBehavior()
+        });
+    });
+
+    function updateGallery() {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+
+        const ratio = Math.min(1,
+            track.clientWidth / Math.max(track.scrollWidth, 1));
+
+        const position = maxScroll > 0
+            ? Math.max(0, Math.min(1, track.scrollLeft / maxScroll))
+            : 0;
+
+        progress.style.width = `${ratio * 100}%`;
+        progress.style.left = `${position * (1 - ratio) * 100}%`;
+
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= maxScroll - 2;
+    }
+
+    track.addEventListener('scroll', updateGallery, { passive: true });
+    window.addEventListener('resize', updateGallery);
+
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(updateGallery).observe(track);
+    }
+
+    const videos = gallery.querySelectorAll('video');
+
+    videos.forEach(video => {
+        video.addEventListener('play', () => {
+            videos.forEach(other => {
+                if (other !== video) other.pause();
+            });
+        });
+    });
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) entry.target.pause();
+            });
+        }, { threshold: 0.5 });
+
+        videos.forEach(video => observer.observe(video));
+    }
+
+    updateGallery();
+});
+</script>
