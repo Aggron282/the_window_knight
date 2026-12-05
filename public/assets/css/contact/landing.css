@@ -889,7 +889,7 @@
    IPHONE AND MOBILE
 ========================================= */
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 400px) {
   .wk-contact-hero {
     padding: 78px 0 50px;
   }
@@ -898,10 +898,16 @@
     background-size: 46px 46px;
   }
 
-  .wk-contact-container {
+  /* .wk-contact-container {
     width: calc(100% - 28px);
+  } */
+  .client-marquee{
+    position: relative;
+    bottom: 500px;
   }
-
+  .wk-contact-container{
+    height:130vh;
+  }
   .wk-contact-back {
     margin-bottom: 31px;
   }
@@ -910,7 +916,7 @@
     max-width: 100%;
     padding: 8px 13px;
 
-    font-size: 0.67rem;
+    font-size: 1rem;
     letter-spacing: 0.08em;
   }
 
@@ -922,7 +928,7 @@
   }
 
   .wk-contact-description {
-    font-size: 0.98rem;
+    font-size: 1.2rem;
     line-height: 1.7;
   }
 
@@ -940,7 +946,12 @@
 
     font-size: 0.9rem;
   }
-
+  .knight_logo{
+    position: absolute;
+    top: 105%;
+    right: 5%;
+    width: 50%;
+  }
   .wk-contact-email-row {
     display: grid;
     gap: 6px;
@@ -953,7 +964,7 @@
   }
 
   .wk-contact-trust-item strong {
-    font-size: 0.88rem;
+    font-size: 1.1rem;
   }
 
   .wk-contact-visual {
@@ -970,7 +981,7 @@
   }
 
   .wk-contact-rating {
-    top: 0;
+    top: -40;
     right: auto;
     left: 0;
 
@@ -1008,21 +1019,13 @@
    VERY SMALL IPHONES
 ========================================= */
 
-@media screen and (max-width: 380px) {
-  .wk-contact-title {
-    font-size: 3.5rem;
+@media screen and (max-width: 400px) {
+  .wk-contact-back{
+    font-size:1.2rem;
+    margin-top:30px;
   }
-
-  .wk-contact-visual {
-    min-height: 620px;
-  }
-
-  .wk-contact-building {
-    height: 390px;
-  }
-
-  .wk-contact-card {
-    width: 96%;
+  .wk-contact-back span{
+    font-size:1.3rem;
   }
 }
 

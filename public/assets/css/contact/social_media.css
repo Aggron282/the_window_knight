@@ -93,7 +93,6 @@
 
 .hours-unique{
   width:100%;
-  height:100%;
   padding:50px;
   padding-top:5%;
 }
@@ -172,7 +171,8 @@
 
 @media (max-width:400px){
   .gates-unique{
-    height:90%;
+    height:130%;
+    /* padding-bottom: 30px; */
   }
   .hours-unique{
     top:50%;
@@ -193,6 +193,20 @@
   .gate-right-unique img{
     object-fit: cover;
     height: 130%;
+  }
+  .hours-unique{
+    padding:0px !important;
+    height:none !important;
+  }
+  .gate-title {
+    font-size:60px;
+  }
+  .grid-container-hours{
+    grid-template-columns: repeat(1,1fr) !important;
+  }
+
+  .wk-nav-quote{
+    font-size:20px !important;
   }
 }
 

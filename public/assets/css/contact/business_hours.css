@@ -88,15 +88,18 @@
     padding-top: 20%;
   }
 
-  .text-container{
+  /* .text-container{
     width: 90%;
     top: 15%;
     left: 5%;
-  }
-
+  } */
+  /* .text-container{
+    padding:350px;
+  } */
   .rain-grid{
     overflow: visible !important;
     height:auto;
+    grid-template-columns: none !important;
   }
   .rain-grid .text-container .subtitle{
     font-size:20px;
@@ -111,7 +114,7 @@
       position: relative;
       color: white;
       font-family: "Lato";
-      padding: 10px;
+      padding: 50px;
       margin-left: 0%;
       z-index: 9999;
       bottom:50px;
@@ -151,7 +154,7 @@
 }
 }
 
-@media (max-width:450px){
+/* @media (max-width:450px){
   #wave--hero {
     width: 260%;
     height: 100%;
@@ -178,4 +181,4 @@
   .gates-unique{
     height:700px;
   }
-}
+} */

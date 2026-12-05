@@ -31,10 +31,10 @@
 }
 
 .signal_container .text-container .subtitle{
-  font-family: "Teko";
+  font-family: "Lato";
   line-height: 1;
-  font-weight:200;
-  font-size: 3rem;
+  font-weight:100;
+  font-size: 2rem;
   position: relative;
   z-index:9999;
 }
