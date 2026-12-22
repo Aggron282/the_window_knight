@@ -177,4 +177,7 @@
     width: 100%;
     text-align: center;
   }
+  .wk-stats-wrap{
+    grid-template-columns: repeat(2,1fr);
+  }
 }

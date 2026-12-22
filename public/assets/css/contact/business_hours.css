@@ -1,184 +1,382 @@
-.rain_check_container{
-  background: linear-gradient(90deg, rgba(0, 20, 30, 1), rgba(0, 35, 50, 1), rgba(0, 50, 70, 1));
-  overflow: hidden !important;
-  position: relative;
-  z-index: 9;
-  padding-bottom:20px;
+/* ========================================
+   BUSINESS HOURS — DESKTOP
+======================================== */
+
+.rain_check_container {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 20, 30, 1),
+        rgba(0, 35, 50, 1),
+        rgba(0, 50, 70, 1)
+    );
+
+    position: relative;
+    width: 100%;
+
+    padding: 70px 40px;
+    margin: 0;
+    box-sizing: border-box;
+    z-index: 9;
+    padding-bottom:10%;
 }
 
-.rain-grid{
-  display:  grid;
-  grid-template-columns: 60% 50%;
-  position: relative;
-  height:100%;
-  width:100%;
-  padding-top:2.5%;
-  padding-bottom:10%;
-  overflow: hidden;
+.rain_check_container *,
+.rain_check_container *::before,
+.rain_check_container *::after {
+    box-sizing: border-box;
 }
 
-.rain-grid .text-container{
-  position: relative;
-  color:white;
-  font-family: "Lato";
-  padding:50px;
-  margin-left:20%;
-  z-index:9999;
-  bottom:0px;
-}
-
-.cred{
-  font-size:2.5rem;
-}
-.rain-grid .text-container .title{
-  font-family: "Teko";
-  font-size: 50px;
-  position: relative;
-  z-index:9999;
-}
-
-.rain-grid .text-container .subtitle{
-  font-family: "Lato";
-  font-size: 30px;
-  position: relative;
-  font-weight:300;
-  z-index:9999;
-}
-
-#wave--hero{
-  width:100%;
-  height:100%;
-  position: absolute;
-  left:-65%;
-  transform: rotate(90deg);
-  top:0%;
-  z-index: 999;
-}
-
-.rain-grid .image-container{
-  position: relative;
-  top:20px;
-}
-
-.rain-grid .image-container .background{
-  position: absolute;
-  left:-50px;
-  top:30px;
-  width:70%;
-  height:70%;
-  object-fit: cover;
-  object-fit: cover;
-  border-radius:10px;
-  box-shadow:10px 10px 10px black;
-}
-
-.rain-grid .image-container .foreground{
-  filter: brightness(.2);
-  position: absolute;
-  width:20%;
-  top:7.5%;
-  left:25%;
-}
-
-
-@media (max-width:400px){
-  .rain_check_container {
-    margin-top: -20%;
-    height:auto;
-    padding-top: 20%;
-  }
-
-  /* .text-container{
-    width: 90%;
-    top: 15%;
-    left: 5%;
-  } */
-  /* .text-container{
-    padding:350px;
-  } */
-  .rain-grid{
-    overflow: visible !important;
-    height:auto;
-    grid-template-columns: none !important;
-  }
-  .rain-grid .text-container .subtitle{
-    font-size:20px;
-
-  }
-  .rain-grid .text-container .subtitle a {
-    font-weight: 500;
-    font-size: 20px;
-  }
-
-  .rain-grid .text-container {
-      position: relative;
-      color: white;
-      font-family: "Lato";
-      padding: 50px;
-      margin-left: 0%;
-      z-index: 9999;
-      bottom:50px;
-      transform: translateY(-20px);
-  }
-
-}
-
-@media screen and (min-width: 768px) and (max-width: 1080px) {
-
-.rain_check_container{
-  margin-top:-30% !important;
-  padding-bottom: 0%;
-}
-.rain-grid{
-  height:80%;
-  width:100%;
-}
-.rain-grid .text-container{
-  margin-left:20%;
-  top:15%;
-  left:5%;
-}
-.rain-grid .text-container .subtitle{
-  font-size:30px;
-}
-.rain-grid .text-container .title{
-  font-size:70px;
-}
-#wave--hero{
-  width:200%;
-  height:100%;
-  left:-105%;
-}
-.q-btn{
-  transform: translateY(-15px) translateX(20px) !important;
-}
-}
-
-/* @media (max-width:450px){
-  #wave--hero {
-    width: 260%;
-    height: 100%;
-    position: absolute;
-    left: -135%;
-    transform: rotate(90deg);
-    top: 0%;
-    z-index: 999;
-  }
-  .rain-grid{
-    grid-template-columns: 1fr !important;
-  }
-  .cred{
-    font-size:2rem !important ;
-  }
-  .hours-unique .grid-container-hours {
-    grid-template-columns: repeat(2, 1fr) !important;
+.rain_check_container .rain-grid {
     display: grid;
-    margin-top: 5% !important;
-  }
-  .contact-section{
-    padding:10px !important;
-  }
-  .gates-unique{
-    height:700px;
-  }
-} */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 60px;
+    width: 100%;
+    max-width: 1300px;
+    height: auto;
+    padding: 0;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* ========================================
+   TEXT COLUMN
+======================================== */
+
+.rain_check_container .text-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    color: white;
+    font-family: "Lato", sans-serif;
+    padding: 0;
+    margin: 0;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    z-index: 2;
+}
+
+.rain_check_container .title {
+    font-family: "Teko", sans-serif;
+    font-size: clamp(42px, 4vw, 65px);
+    font-weight: 600;
+    line-height: 1;
+    color: white;
+    margin: 0 0 15px;
+    position: relative;
+}
+
+.rain_check_container .subtitle {
+    font-family: "Lato", sans-serif;
+    font-size: clamp(16px, 1.5vw, 22px);
+    font-weight: 400;
+    line-height: 1.9;
+    color: white;
+    width: 100%;
+    margin: 0;
+    position: relative;
+}
+
+.rain_check_container .hours-container {
+    margin-bottom: 30px;
+}
+
+.rain_check_container .reach-container {
+    margin-bottom: 25px;
+}
+
+/* Remove unnecessary spacing from standalone BR tags */
+
+.rain_check_container .text-container > br {
+    display: none;
+}
+
+/* ========================================
+   CONTACT LINKS
+======================================== */
+
+.rain_check_container .cred {
+    font-size: inherit;
+    font-weight: 500;
+    color: #38b6ff;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.25s ease;
+}
+
+.rain_check_container .cred:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* ========================================
+   FREE QUOTE BUTTON
+======================================== */
+
+.rain_check_container .wk-nav-quote {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 44px;
+    padding: 12px 26px;
+    margin: 0;
+    font-size: 16px;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: none !important;
+}
+
+/* ========================================
+   VIDEO CONTAINER
+======================================== */
+
+.rain_check_container .image-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    top: auto;
+    left: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: transparent;
+}
+
+.rain_check_container .window-cleaning-video {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin: 0 auto;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* ========================================
+   DECORATIVE WAVE
+======================================== */
+
+.rain_check_container #wave--hero {
+    display: none;
+}
+
+/* ========================================
+   IPAD LANDSCAPE / SMALL LAPTOPS
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .rain_check_container {
+        padding: 55px 35px;
+    }
+
+    .rain_check_container .rain-grid {
+        grid-template-columns: minmax(0, 1fr)
+                               minmax(0, 1fr);
+        gap: 35px;
+    }
+
+    .rain_check_container .title {
+        font-size: 52px;
+    }
+
+    .rain_check_container .subtitle {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .rain_check_container .window-cleaning-video {
+        max-height: 480px;
+    }
+}
+
+/* ========================================
+   IPAD PORTRAIT / TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .rain_check_container {
+        padding: 45px 30px;
+        margin: 0;
+    }
+
+    .rain_check_container .rain-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 650px;
+        gap: 30px;
+    }
+
+    .rain_check_container .text-container {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .rain_check_container .title {
+        font-size: 50px;
+        margin-bottom: 12px;
+    }
+
+    .rain_check_container .subtitle {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .rain_check_container .hours-container {
+        margin-bottom: 25px;
+    }
+
+    .rain_check_container .image-container {
+        width: 100%;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .rain_check_container .window-cleaning-video {
+        max-height: 420px;
+    }
+}
+
+/* ========================================
+   IPHONE / MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .rain_check_container {
+        padding: 32px 20px;
+        margin: 0 !important;
+        height: auto !important;
+    }
+
+    .rain_check_container .rain-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        width: 100%;
+        height: auto;
+    }
+
+    .rain_check_container .text-container {
+        padding: 0;
+        margin: 0;
+        transform: none;
+    }
+
+    .rain_check_container .title {
+        font-size: 42px;
+        line-height: 1;
+        margin-bottom: 10px;
+    }
+
+    .rain_check_container .subtitle {
+        font-size: 15px;
+        line-height: 1.85;
+        font-weight: 400;
+    }
+
+    .rain_check_container .hours-container {
+        margin-bottom: 24px;
+    }
+
+    .rain_check_container .reach-container {
+        margin-bottom: 20px;
+    }
+
+    .rain_check_container .cred {
+        font-size: 15px;
+    }
+
+    .rain_check_container .wk-nav-quote {
+        font-size: 14px;
+        padding: 10px 22px;
+    }
+
+    .rain_check_container .image-container {
+        width: 100%;
+        border-radius: 6px;
+    }
+
+    .rain_check_container .window-cleaning-video {
+        width: 100%;
+        height: auto;
+        max-height: 380px;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+}
+
+/* ========================================
+   SMALL IPHONES
+======================================== */
+
+@media (max-width: 380px) {
+
+    .rain_check_container {
+        padding: 28px 16px;
+    }
+
+    .rain_check_container .title {
+        font-size: 38px;
+    }
+
+    .rain_check_container .subtitle,
+    .rain_check_container .cred {
+        font-size: 14px;
+    }
+
+    .rain_check_container .rain-grid {
+        gap: 20px;
+    }
+}
+
+/* ========================================
+   PHONE LANDSCAPE
+======================================== */
+
+@media (orientation: landscape)
+       and (max-height: 500px)
+       and (min-width: 600px) {
+
+    .rain_check_container {
+        padding: 25px 30px;
+    }
+
+    .rain_check_container .rain-grid {
+        grid-template-columns: minmax(0, 1fr)
+                               minmax(0, 1fr);
+        max-width: 100%;
+        gap: 25px;
+    }
+
+    .rain_check_container .title {
+        font-size: 36px;
+        margin-bottom: 8px;
+    }
+
+    .rain_check_container .subtitle,
+    .rain_check_container .cred {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .rain_check_container .hours-container {
+        margin-bottom: 18px;
+    }
+
+    .rain_check_container .reach-container {
+        margin-bottom: 15px;
+    }
+
+    .rain_check_container .window-cleaning-video {
+        max-height: 320px;
+    }
+}

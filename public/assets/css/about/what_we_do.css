@@ -1,140 +1,353 @@
+/* ========================================
+   WHAT WE DO — DESKTOP
+======================================== */
+
 .what-we-do {
-  background: linear-gradient(to right, rgba(0, 35, 50, 1),rgba(0, 35, 50, .95), rgba(0, 35, 50, 0.5)),
-              url('./../../images/what_we_do_8_scottsdale.webp') center/cover no-repeat;
-  color: white;
-  padding: 6rem 2rem;
-  font-family: 'Montserrat', sans-serif;
-  display: flex;
+    background:
+        linear-gradient(
+            to right,
+            rgba(0, 35, 50, 1),
+            rgba(0, 35, 50, 0.95),
+            rgba(0, 35, 50, 0.65)
+        ),
+        url('./../../images/what_we_do_8_scottsdale.webp')
+        center / cover no-repeat;
 
-  /* justify-content: center; */
-}
-
-.navbar_custom{
-  z-index: 99;
-}
-
-.what-we-do-inner {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  max-width: 1200px;
-  width: 100%;
-  /* align-items: center; */
-}
-
-.text-col {
-  flex: 1 1 100px;
-  padding: 2rem;
-}
-
-.bg-image {
-  flex: 1 1 400px;
-  background: url('./../../images/what_we_do_8_scottsdale.webp') center/cover no-repeat;
-  height: 400px;
-  display: none; /* Optional visual divider on desktop */
-}
-
-.section-title {
-  font-size: 6rem;
-  font-family: "Teko", sans-serif;
-  font-weight: bold;
-  margin-bottom: 1rem;
-}
-
-.section-description {
-  font-size: 2rem;
-  width:50%;
-  line-height: 1.7;
-  margin-bottom: 2rem;
-}
-
-.link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.link-btn {
-  font-size: 2.2rem;
-  text-decoration: none;
-  color: white;
-
-  border-bottom: 2px solid #38b6ff;
-  padding-bottom: 0.3rem;
-  transition: 0.3s;
-  text-decoration: none !important;
-}
-
-.link-btn:hover {
-  color: orangered;
-  border-color: orangered;
-}
-
-/* TABLET + MOBILE OPTIMIZATION */
-@media (max-width: 1024px) {
-  .what-we-do-inner {
-    flex-direction: column;
-  }
-
-  .bg-image {
-    display: none;
-  }
-
-  .section-title {
-    font-size: 2.5rem;
-    /* text-align: center; */
-  }
-
-  .link-row {
-    flex-direction: column;
-  }
-  .section-description {
-    font-size: 2.5rem;
-    width:80% !important;
-    text-align: justify;
-  }
-  .section-title {
-    font-size: 9rem;
-  }
-  .link-btn {
-    max-width:200px;
-    text-align: center;
-    text-decoration: none !important;
-    font-size: 2.2rem;
-
-  }
-
-  .link-row {
+    color: white;
+    padding: 80px 40px;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
     justify-content: center;
-  }
-
-  .link-btn {
     width: 100%;
-    text-align: center;
-  }
+    height: auto;
+    box-sizing: border-box;
 }
 
+.what-we-do *,
+.what-we-do *::before,
+.what-we-do *::after {
+    box-sizing: border-box;
+}
 
-@media (max-width:400px){
-  .section-description {
-        font-size: 2rem;
-        width: 80% !important;
+.what-we-do .what-we-do-inner {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.what-we-do .text-col {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+}
+
+.what-we-do .section-title {
+    font-family: "Teko", sans-serif;
+    font-size: clamp(55px, 5vw, 90px);
+    font-weight: bold;
+    line-height: 0.95;
+    margin: 0 0 22px;
+}
+
+.what-we-do .section-description {
+    font-size: clamp(15px, 1.15vw, 19px);
+    width: 100% !important;
+    max-width: 720px;
+    line-height: 1.75;
+    text-align: left;
+    margin: 0 0 28px;
+}
+
+/* ========================================
+   VIDEO
+======================================== */
+
+.what-we-do .window-cleaning-right {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: none !important;
+    /* background: #002332; */
+}
+
+.what-we-do .window-cleaning-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 580px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin: 0;
+}
+
+.what-we-do .bg-image {
+    display: none;
+}
+
+/* ========================================
+   BUTTONS AND LINKS
+======================================== */
+
+.what-we-do .link-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    width: 100%;
+}
+
+.what-we-do .link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    text-decoration: none !important;
+    border-bottom: 2px solid #38b6ff;
+    padding: 8px 0;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.what-we-do .link-btn:hover {
+    color: orangered;
+    border-color: orangered;
+}
+
+.what-we-do .wk-nav-quote {
+    font-size: 16px;
+    padding: 12px 24px;
+    margin: 0;
+    width: auto;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.navbar_custom {
+    z-index: 99;
+}
+
+/* ========================================
+   IPAD LANDSCAPE / SMALL LAPTOPS
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .what-we-do {
+        padding: 60px 32px;
+    }
+
+    .what-we-do .what-we-do-inner {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 30px;
+    }
+
+    .what-we-do .section-title {
+        font-size: 65px;
+    }
+
+    .what-we-do .section-description {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .what-we-do .link-row {
+        gap: 14px;
+    }
+
+    .what-we-do .link-btn {
+        font-size: 14px;
+    }
+
+    .what-we-do .wk-nav-quote {
+        font-size: 14px;
+        padding: 10px 18px;
+    }
+}
+
+/* ========================================
+   IPAD PORTRAIT / TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .what-we-do {
+        padding: 48px 30px;
+    }
+
+    .what-we-do .what-we-do-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        max-width: 720px;
+    }
+
+    .what-we-do .section-title {
+        font-size: 60px;
+        margin-bottom: 16px;
+    }
+
+    .what-we-do .section-description {
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 22px;
+        max-width: none;
+    }
+
+    .what-we-do .window-cleaning-right {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .what-we-do .window-cleaning-video {
+        width: 100%;
+        max-height: 460px;
+        object-fit: contain;
+    }
+}
+
+/* ========================================
+   IPHONE / MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .what-we-do {
+        padding: 32px 20px;
+        height: auto !important;
+    }
+
+    .what-we-do .what-we-do-inner {
+        gap: 24px;
+        width: 100%;
+    }
+
+    .what-we-do .text-col {
+        padding: 0;
+        margin: 0;
+    }
+
+    .what-we-do .section-title {
+        font-size: 48px;
+        line-height: 1;
+        margin: 0 0 12px;
+    }
+
+    .what-we-do .section-description {
+        font-size: 14px;
+        line-height: 1.7;
+        width: 100% !important;
         text-align: left;
-  }
-  .section-title {
-        line-height: .9;
-        font-size:8rem;
-      }
+        margin: 0 0 20px;
+    }
 
-      .text-col{
-        padding:0;
-      }
-      .what-we-do{
-        height:auto !important;
-      }
+    .what-we-do .link-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 15px;
+    }
 
+    .what-we-do .link-btn {
+        width: auto;
+        font-size: 13px;
+        padding: 6px 0;
+    }
 
+    .what-we-do .wk-nav-quote {
+        font-size: 13px;
+        padding: 10px 16px;
+    }
 
-      .map-header h2 {
-      font-size: 4rem  ;
+    .what-we-do .window-cleaning-right {
+        width: 100%;
+        border-radius: 6px;
+    }
+
+    .what-we-do .window-cleaning-video {
+        width: 100%;
+        height: auto;
+        max-height: 380px;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+}
+
+/* ========================================
+   SMALL IPHONES
+======================================== */
+
+@media (max-width: 380px) {
+
+    .what-we-do {
+        padding: 28px 16px;
+    }
+
+    .what-we-do .section-title {
+        font-size: 42px;
+    }
+
+    .what-we-do .section-description {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .what-we-do .link-row {
+        gap: 10px;
+    }
+
+    .what-we-do .link-btn {
+        font-size: 12px;
+    }
+
+    .what-we-do .wk-nav-quote {
+        font-size: 12px;
+        padding: 10px 12px;
+    }
+}
+
+/* ========================================
+   PHONE LANDSCAPE
+======================================== */
+
+@media (orientation: landscape)
+       and (max-height: 500px)
+       and (min-width: 600px) {
+
+    .what-we-do {
+        padding: 28px 24px;
+    }
+
+    .what-we-do .what-we-do-inner {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 24px;
+        max-width: 100%;
+    }
+
+    .what-we-do .section-title {
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .what-we-do .section-description {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    .what-we-do .window-cleaning-video {
+        max-height: 340px;
+        object-fit: contain;
+    }
 }
